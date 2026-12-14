@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offset vs cursor pagination: 3,000x slower deep pages</title>
+<meta name="description" content="We paged through 2 million SQLite rows with OFFSET and with a cursor. Offset took 69 ms on page 99,999, the cursor 0.02 ms, and offset repeated 147 items.">
+<link rel="canonical" href="https://tabishapps.com/blog/offset-vs-cursor-pagination-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Offset vs cursor pagination tested: 3,000x slower on deep pages, 147 repeated items">
+<meta property="og:description" content="24 photos, 5 ways to load them. loading="lazy" saved 44% of the data. With no width and height it saved nothing. A small script saved 78%.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/offset-vs-cursor-pagination-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/offset-vs-cursor-pagination-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/offset-vs-cursor-pagination-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/offset-vs-cursor-pagination-test/#article", "headline": "Offset vs cursor pagination tested: 3,000x slower on deep pages, 147 repeated items", "description": "We paged through 2 million SQLite rows with OFFSET and with a cursor. Offset took 69 ms on page 99,999, the cursor 0.02 ms, and offset repeated 147 items.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/offset-vs-cursor-pagination-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/offset-vs-cursor-pagination-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Offset vs cursor pagination tested: 3,000x slower on deep pages, 147 repeated it", "item": "https://tabishapps.com/blog/offset-vs-cursor-pagination-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between offset and cursor pagination?", "acceptedAnswer": {"@type": "Answer", "text": "Offset pagination asks for rows by position, for example \"skip 40, take 20\". Cursor pagination asks for the rows after the last one you saw, using a value such as a timestamp and an id. The cursor survives changes to the data; the offset does not."}}, {"@type": "Question", "name": "Is cursor pagination faster than offset?", "acceptedAnswer": {"@type": "Answer", "text": "On deep pages, yes. In my SQLite test with 2 million rows, offset took 69 ms on page 99,999 and the cursor took about 0.02 ms. On page 1 both took about 0.02 ms."}}, {"@type": "Question", "name": "Why does offset pagination show duplicate items?", "acceptedAnswer": {"@type": "Answer", "text": "When a new row is added at the top, every row moves down one place. The last row of the page you just read becomes the first row of the next page. In my test, 3 new posts per page caused 147 repeats in 1,000 items."}}, {"@type": "Question", "name": "What is keyset pagination?", "acceptedAnswer": {"@type": "Answer", "text": "It is another name for cursor pagination. The \"key\" is the sort columns, such as created time and id. The query uses a WHERE condition on those columns instead of OFFSET."}}, {"@type": "Question", "name": "When should I still use offset pagination?", "acceptedAnswer": {"@type": "Answer", "text": "When users need to jump to a page number and the table is small, such as an admin screen with a few thousand rows. For large or changing lists, use a cursor."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>14 December 2026</span><span>7 min read</span></div>
+  <h1>Offset vs cursor pagination tested: 3,000x slower on deep pages, 147 repeated items</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I made a SQLite table with 2 million posts and loaded 20 at a time, once with <code>LIMIT … OFFSET</code> and once with a cursor (keyset pagination). Then I changed the table while a reader walked 50 pages.</li>
+    <li><b>The result:</b> Offset took 0.3 ms on page 1,000 and 69 ms on page 99,999. The cursor stayed at about 0.02 ms on every page. When 3 new posts arrived between page requests, offset showed 147 items twice. When the reader archived one item per page, offset skipped 47 items. The cursor had no repeats and no skips.</li>
+    <li><b>The advice:</b> use a cursor for feeds and infinite scroll. Offset is fine for small tables where users jump to page numbers.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: time to load one page of 20 rows from 2 million. Offset pagination 0.017 ms on page 1, 5.1 ms on page 10,000, 69.1 ms on page 99,999. Cursor pagination about 0.02 ms on every page. With 3 new posts added per page, offset repeated 147 items and the cursor repeated none." width="1200" height="675">
+    <figcaption>Median of 5 runs per page depth, 2 million rows, SQLite 3.54 on one Apple M3 Pro.</figcaption>
+  </figure>
+
+  <p class="lede">Every "offset or cursor pagination?" answer says offset gets slow on deep pages. I wanted to see how slow, and whether the other known problem, items that repeat or vanish, is as common as people say.</p>
+
+  <p>Offset pagination asks the database for "rows 40 to 59". To find row 40 it must walk past the 40 rows before it. A cursor asks for "the 20 rows after the last one I saw". The database jumps straight there using an index. The <a href="https://use-the-index-luke.com/no-offset">Use The Index, Luke</a> guide explains the idea. This test puts numbers on it.</p>
+
+  <h2>How did I compare offset vs cursor pagination?</h2>
+  <ul>
+    <li><b>The table.</b> 2 million rows: an id, a <code>created</code> timestamp and a short title. An index on <code>(created, id)</code>. The feed is "newest first", 20 items per page, which is how most feeds work.</li>
+    <li><b>The queries.</b> Offset: <code>ORDER BY created DESC, id DESC LIMIT 20 OFFSET n</code>. Cursor: <code>WHERE (created, id) &lt; (last_created, last_id) ORDER BY created DESC, id DESC LIMIT 20</code>. SQLite supports this row-value comparison since 3.15. Both give the same rows, and the script checks that.</li>
+    <li><b>Speed.</b> Six page depths from page 1 to page 99,999. Five runs each, I report the median. Python 3.9's built-in <code>sqlite3</code>, SQLite 3.54, WAL mode.</li>
+    <li><b>Changing data.</b> A reader walks 50 pages (1,000 items). Between page requests, a writer adds 0, 1 or 3 new posts at the top. In a second test, the reader archives (deletes) the first item of every page it just read.</li>
+    <li><b>Rules written before running:</b> an item is "repeated" if the reader sees its id more than once, and "skipped" if it was in the first 1,000 items at the start but never shown.</li>
+  </ul>
+
+  <h2>How slow is deep offset pagination?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Page</th><th>Offset</th><th>Cursor</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>0.017 ms</td><td>0.015 ms</td></tr>
+      <tr><td>100</td><td>0.043 ms</td><td>0.018 ms</td></tr>
+      <tr><td>1,000</td><td>0.305 ms</td><td>0.018 ms</td></tr>
+      <tr><td>10,000</td><td>5.1 ms</td><td>0.020 ms</td></tr>
+      <tr><td>50,000</td><td>30.1 ms</td><td>0.042 ms</td></tr>
+      <tr><td>99,999</td><td>69.1 ms</td><td>0.020 ms</td></tr>
+    </tbody>
+  </table></div>
+  <p>Offset time grew in a straight line with depth. Every 10x deeper cost about 10x more, from 0.3 ms to 5 ms to 69 ms. The cursor did not grow at all. At the last page offset was about 3,400 times slower, though the cursor figure is rounded, so read that as "more than 3,000x".</p>
+  <p>Is 69 ms a problem? For one request, no. But nobody pages to page 99,999 by hand. Crawlers, export jobs and infinite-scroll users do. Offset also does the same work on every request, so it adds load. I did not test how it behaves under many users at once.</p>
+
+  <h2>Does offset pagination repeat items?</h2>
+  <figure>
+    <img src="log.jpg" alt="Terminal output. With 0 new rows per page both methods see 1000 items and 0 repeats. With 1 new row per page offset shows 49 repeats, with 3 new rows per page 147 repeats. The cursor shows 0 repeats in every case. When one seen item is deleted per page, offset skipped 47 of 1000 items and the cursor skipped 0." width="1200" height="330">
+    <figcaption>One reader, 50 pages of 20 items, while the table changes between requests.</figcaption>
+  </figure>
+  <p>Yes, always, as soon as new rows arrive at the top. With 1 new post per page, offset showed 49 items twice. With 3, it showed 147 twice, nearly 15% of the 1,000 items the reader saw. The reason is simple. A new row pushes everything down by one, so the last item of page 1 becomes the first item of page 2 again. The cursor remembers a position in the data, not a row number, so new rows at the top do not move it. It had 0 repeats.</p>
+
+  <h2>Does offset pagination skip items?</h2>
+  <p>Yes, when rows leave. When the reader archived one item on each page, the next offset page began one row too late. Offset skipped 47 items the reader never saw. The cursor skipped none. Repeats are annoying. Skips are worse, because the reader cannot tell something is missing.</p>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>The first 1,000 pages cost nothing.</b> Offset was under 0.31 ms up to page 1,000. A test on a small table, or a page-by-page click-through, would never show a problem.</li>
+    <li><b>Repeats showed up at once.</b> I expected a rare edge case. With a busy feed it happened on nearly every page.</li>
+    <li><b>The cursor did not need anything fancy.</b> One row comparison and the index I already had.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>SQLite only.</b> Postgres and MySQL also have to skip rows for an offset, so the direction should match, but I did not measure them, and a bigger cache or different plan will change the numbers.</li>
+    <li><b>A good index.</b> The table has the index that matches the sort. Without it, both methods are slower, and the cursor loses its advantage.</li>
+    <li><b>One reader, one writer, no network.</b> Real latency will hide the small numbers and show the big ones.</li>
+    <li><b>A very busy machine.</b> A background video job kept the load average far above normal. I used medians of 5 and report ratios, not exact milliseconds.</li>
+    <li><b>Cursors have a cost.</b> You cannot jump to "page 37" with a cursor, and you need a stable sort with a unique tiebreaker (here, the id). Changing the sort order means a new cursor.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the script with an AI assistant's help and ran it myself.</li>
+  </ul>
+
+  <h2>What should you do with this?</h2>
+  <ul>
+    <li><b>Feeds, timelines, infinite scroll, APIs, exports:</b> use a cursor. Always sort by a unique key, for example <code>(created, id)</code>.</li>
+    <li><b>Admin tables with page numbers and under about 10,000 rows:</b> offset is fine and simpler.</li>
+    <li><b>Stuck with offset?</b> Cap how deep a client can go, and tell users the list may shift while they read.</li>
+    <li><b>Hand the cursor out as an opaque string</b> (for example base64 of the last values), so you can change it later.</li>
+  </ul>
+  <p>Indexes decide how both methods behave. Our <a href="/blog/sqlite-wal-mode-test/">SQLite WAL mode test</a> and the <a href="/blog/uuid-v4-vs-v7-test/">UUID v4 vs v7 test</a> measured two other choices in the same database.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>What is the difference between offset and cursor pagination?</h3><p>Offset pagination asks for rows by position, for example "skip 40, take 20". Cursor pagination asks for the rows after the last one you saw, using a value such as a timestamp and an id. The cursor survives changes to the data; the offset does not.</p><h3>Is cursor pagination faster than offset?</h3><p>On deep pages, yes. In my SQLite test with 2 million rows, offset took 69 ms on page 99,999 and the cursor took about 0.02 ms. On page 1 both took about 0.02 ms.</p><h3>Why does offset pagination show duplicate items?</h3><p>When a new row is added at the top, every row moves down one place. The last row of the page you just read becomes the first row of the next page. In my test, 3 new posts per page caused 147 repeats in 1,000 items.</p><h3>What is keyset pagination?</h3><p>It is another name for cursor pagination. The "key" is the sort columns, such as created time and id. The query uses a WHERE condition on those columns instead of OFFSET.</p><h3>When should I still use offset pagination?</h3><p>When users need to jump to a page number and the table is small, such as an admin screen with a few thousand rows. For large or changing lists, use a cursor.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Use The Index, Luke: <a href="https://use-the-index-luke.com/no-offset">We need tool support for keyset pagination</a>.</li>
+    <li>SQLite docs: <a href="https://www.sqlite.org/rowvalue.html">Row values</a> (the <code>(a, b) &lt; (x, y)</code> comparison).</li>
+    <li>SQLite docs: <a href="https://www.sqlite.org/lang_select.html#limitoffset">SELECT: LIMIT and OFFSET</a>.</li>
+    <li>Python docs: <a href="https://docs.python.org/3/library/sqlite3.html">sqlite3 module</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-14.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/http-cache-control-test/"><b>HTTP cache control tested: only 1 of 8 setups was both fast and fresh after a deploy</b><span>Test · Web performance</span></a><a class="r" href="/blog/uuid-v4-vs-v7-test/"><b>UUID v4 vs v7 tested: random IDs made 3 million inserts 13x slower</b><span>Test · Web performance</span></a><a class="r" href="/blog/argon2-vs-bcrypt-test/"><b>Argon2 vs bcrypt tested: OWASP&#x27;s minimums differ 17x, and bcrypt ignores byte 73</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
