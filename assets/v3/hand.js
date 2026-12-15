@@ -87,7 +87,13 @@ function updateBeams(t) {
 
 // ---------- tiles ----------
 const tileGeo = new RoundedBoxGeometry(0.2, 0.2, 0.04, 4, 0.045);
-const glowGeo = new RoundedBoxGeometry(0.22, 0.22, 0.015, 4, 0.05);
+// glow: a flat plane with a soft-edged texture (a hard-edged box here showed as a pale square around every tile)
+const glowGeo = new THREE.PlaneGeometry(0.34, 0.34);
+const glowTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  x.filter = 'blur(14px)'; x.fillStyle = '#fff'; x.beginPath(); x.roundRect(30, 30, 68, 68, 18); x.fill();
+  const t = new THREE.CanvasTexture(c); return t;
+})();
 const faceGeo = new THREE.PlaneGeometry(0.155, 0.155);
 const texLoader = new THREE.TextureLoader();
 function roundTex(src) {
@@ -114,11 +120,13 @@ const tiles = [];
 const tileRoot = new THREE.Group(); world.add(tileRoot);
 function makeTile(tex, {glyph = false} = {}) {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(tileGeo, new THREE.MeshPhysicalMaterial({color: glyph ? 0x2a1d5c : 0x1a1433, metalness: 0.1, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08, transparent: true, opacity: 0.92}));
-  const glow = new THREE.Mesh(glowGeo, new THREE.MeshBasicMaterial({color: 0x9d7bff, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false}));
-  glow.position.z = -0.02;
+  const body = new THREE.Mesh(tileGeo, new THREE.MeshPhysicalMaterial({color: glyph ? 0x2a1d5c : 0x1a1433, metalness: 0.1, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.08}));
+  const glow = new THREE.Mesh(glowGeo, new THREE.MeshBasicMaterial({color: 0x9d7bff, map: glowTex, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false}));
+  glow.position.z = -0.03;
+  // fixed draw order inside a tile, so the parts never swap places from one frame to the next
+  glow.renderOrder = 1; body.renderOrder = 2;
   const face = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({map: tex, transparent: true, toneMapped: false, color: glyph ? 0xffffff : 0xdddddd}));
-  face.position.z = 0.022;
+  face.position.z = 0.022; face.renderOrder = 3;
   g.add(glow, body, face);
   g.userData = {glow, body, face, home: new THREE.Vector3(), homeRot: new THREE.Euler(), phase: Math.random() * 6.28, active: 0, glowBase: 0.22};
   tileRoot.add(g); tiles.push(g); return g;
