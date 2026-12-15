@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON vs CSV tested: 46% smaller, 17% after gzip</title>
+<meta name="description" content="We saved 500,000 rows as JSON and CSV. CSV was 46% smaller but only 17% after gzip, JSON read 2 to 3 times faster, and a comma split broke 18% of lines.">
+<link rel="canonical" href="https://tabishapps.com/blog/json-vs-csv-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="JSON vs CSV tested: CSV is 46% smaller, but only 17% after gzip">
+<meta property="og:description" content="500,000 rows, 4 formats: CSV was 46% smaller than JSON as saved and 17% smaller after gzip. JSON was 2 to 3 times faster to read. Splitting on commas broke 97,310 lines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/json-vs-csv-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/json-vs-csv-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/json-vs-csv-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/json-vs-csv-test/#article", "headline": "JSON vs CSV tested: CSV is 46% smaller, but only 17% after gzip", "description": "We saved 500,000 rows as JSON and CSV. CSV was 46% smaller but only 17% after gzip, JSON read 2 to 3 times faster, and a comma split broke 18% of lines.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/json-vs-csv-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/json-vs-csv-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "JSON vs CSV tested: CSV is 46% smaller, but only 17% after gzip", "item": "https://tabishapps.com/blog/json-vs-csv-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is CSV smaller than JSON?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as saved. In my test with 500,000 rows, CSV was 49.9 MB and JSON objects were 91.7 MB, 46% smaller. After gzip, CSV was 13.0 MB and JSON 15.7 MB, only 17% smaller."}}, {"@type": "Question", "name": "What is the difference between JSON and CSV?", "acceptedAnswer": {"@type": "Answer", "text": "JSON stores typed values (text, numbers, true/false, null) with nesting and key names. CSV stores a flat table of text, one row per line, with a header line for the column names."}}, {"@type": "Question", "name": "Which is faster to parse, JSON or CSV?", "acceptedAnswer": {"@type": "Answer", "text": "JSON was faster in my test: 478 ms against 1,496 ms in Python, and 210 ms against 467 ms in Node, for 500,000 rows. A CSV reader also gives you text only, so you must convert the types yourself."}}, {"@type": "Question", "name": "Why does CSV lose leading zeros?", "acceptedAnswer": {"@type": "Answer", "text": "CSV has no types. A field like 02134 is only text, and any tool that guesses types will read it as the number 2134. Keep codes such as zip codes, phone numbers and ids as text, or use JSON."}}, {"@type": "Question", "name": "What is NDJSON?", "acceptedAnswer": {"@type": "Answer", "text": "NDJSON is JSON with one object per line. It is easy to append to and to stream. In my test it was the same size as JSON objects and slower to read in full than one big JSON file."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>15 December 2026</span><span>7 min read</span></div>
+  <h1>JSON vs CSV tested: CSV is 46% smaller, but only 17% after gzip</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I made 500,000 customer-style rows with 9 fields and saved them as JSON objects, JSON arrays, NDJSON and CSV. Then I measured size, gzip size, read time in Python and Node, and what survives a round trip.</li>
+    <li><b>The result:</b> CSV was 46% smaller than JSON as saved (49.9 MB against 91.7 MB), but only 17% smaller after gzip (13.0 MB against 15.7 MB). JSON was 2 to 3 times faster to read. A parser that splits on commas got 97,310 of 541,685 lines wrong.</li>
+    <li><b>The advice:</b> send JSON between programs. Use CSV for flat tables that people open in a spreadsheet. Compress either one before you send it.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: 500,000 rows in four formats. As saved: JSON objects 91.7 MB, NDJSON 91.7 MB, JSON arrays 56.7 MB, CSV 49.9 MB. Gzipped: 15.7, 15.7, 13.8 and 13.0 MB. Reading all rows in Python takes 0.5 seconds for JSON and 1.5 seconds for CSV. A split on commas got 97,310 of 541,685 lines wrong." width="1200" height="675">
+    <figcaption>500,000 rows, 9 fields, one Apple M3 Pro. Gzip level 6.</figcaption>
+  </figure>
+
+  <p class="lede">Every "JSON vs CSV" answer says CSV is smaller and JSON is easier to work with. I wanted to see how much smaller, whether that survives compression, and what actually breaks when you move data through each format.</p>
+
+  <p>Most advice online compares the two with a table of opinions: "JSON is nested, CSV is flat". That is true, but it does not tell you the size of the gap or the cost of switching. This test puts numbers on it. The specs are old and stable: <a href="https://www.rfc-editor.org/rfc/rfc8259">RFC 8259</a> defines JSON and <a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180</a> describes CSV.</p>
+
+  <h2>How did I compare JSON vs CSV?</h2>
+  <ul>
+    <li><b>The data.</b> 500,000 rows made by a script with a fixed random seed. Nine fields: id, name, email, country code, signup timestamp, amount with 2 decimals, an active true/false flag, a 5-digit zip code stored as text, and a free-text note.</li>
+    <li><b>Real-world messiness, on purpose.</b> 3% of names are written "Last, First". About 8% of notes contain a comma, about 8% contain a line break, some contain double quotes, and 58% of notes are empty (null). About 10% of zip codes start with 0. These are the things that break files in real systems, but my rates are my own choice, not a measured average.</li>
+    <li><b>Four formats.</b> JSON objects (an array of objects, keys repeated in every row), JSON arrays (one list of column names, then rows as lists), NDJSON (one JSON object per line) and CSV (one header line, RFC 4180 quoting). All compact: no pretty-printing.</li>
+    <li><b>Size.</b> Bytes as saved, and bytes after gzip at level 6.</li>
+    <li><b>Speed.</b> Python 3.9's built-in <code>json</code> and <code>csv</code> modules, and Node 26's <code>JSON.parse</code> against a CSV parser I wrote myself (about 10 lines, handles quotes and line breaks). Best of 7 runs.</li>
+    <li><b>Round trip.</b> What comes back after a trip through each format, checked by script.</li>
+  </ul>
+
+  <h2>How much smaller is CSV than JSON?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Format</th><th>As saved</th><th>Per row</th><th>Gzip level 6</th></tr></thead>
+    <tbody>
+      <tr><td>JSON objects</td><td>91.7 MB</td><td>183 bytes</td><td>15.7 MB</td></tr>
+      <tr><td>NDJSON</td><td>91.7 MB</td><td>183 bytes</td><td>15.7 MB</td></tr>
+      <tr><td>JSON arrays + column list</td><td>56.7 MB</td><td>113 bytes</td><td>13.8 MB</td></tr>
+      <tr><td>CSV</td><td>49.9 MB</td><td>100 bytes</td><td>13.0 MB</td></tr>
+    </tbody>
+  </table></div>
+  <p>As saved, CSV was 46% smaller than JSON objects. That is the number everyone quotes. The reason is easy to see: JSON objects write every key name, quote and colon again in all 500,000 rows. CSV writes the names once.</p>
+  <p>Then I compressed both with gzip. The gap fell from 46% to 17%. Gzip is very good at removing repeated text, and a repeated key name is exactly that. JSON arrays, which also write the names once, ended up only 6% larger than CSV after gzip. Our <a href="/blog/brotli-vs-gzip-test/">gzip and Brotli test</a> shows how much more a stronger compressor can squeeze.</p>
+  <p>If your files travel over HTTP, they are almost certainly compressed, so the size gap you pay for is the smaller one.</p>
+
+  <h2>Is JSON or CSV faster to parse?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Read all 500,000 rows</th><th>Python 3.9</th><th>Node 26</th></tr></thead>
+    <tbody>
+      <tr><td>JSON objects</td><td>478 ms</td><td>210 ms</td></tr>
+      <tr><td>JSON arrays + column list</td><td>624 ms</td><td>182 ms</td></tr>
+      <tr><td>NDJSON (line by line)</td><td>907 ms</td><td>299 ms</td></tr>
+      <tr><td>CSV, rows as text</td><td>1,496 ms</td><td>467 ms</td></tr>
+      <tr><td>CSV, converted to typed objects</td><td>1,436 ms</td><td>531 ms</td></tr>
+    </tbody>
+  </table></div>
+  <p>JSON objects were about 3 times faster to read in Python and 2 times faster in Node. The "typed objects" row matters most: a CSV reader gives you text only, so my code had to turn each field back into a number, a true/false value or a null. After that step the result matched the JSON objects exactly, which my script checks.</p>
+  <p>The Python <code>json</code> and <code>csv</code> modules are both written in C. The Node CSV parser is mine, in JavaScript, so a tuned library would be faster than my 467 ms. Treat the Node CSV row as "roughly 2 times", not a verdict on every CSV library. Writing was closer: Python wrote JSON objects in 609 ms and CSV in 692 ms.</p>
+
+  <h2>What breaks when you move data through CSV?</h2>
+  <figure>
+    <img src="log.jpg" alt="Terminal output: 541,685 physical lines for 500,000 rows; 97,310 lines have the wrong field count under split on commas; 49,936 zip codes start with 0 and Number('02134') gives 2134; 291,698 notes are null in JSON; JavaScript reads 9007199254740993 as 9007199254740992 while Python keeps it." width="1200" height="300">
+    <figcaption>The round-trip checks, run on the same 500,000 rows.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Splitting on commas fails.</b> The file has 541,685 physical lines for 500,000 rows, because quoted notes contain line breaks. Splitting each line on "," gave the wrong number of fields on 97,310 lines (18%). A real CSV parser handled every row. Many one-off scripts still use <code>split(",")</code>.</li>
+    <li><b>CSV has no types.</b> Everything is text. A zip code like <code>02134</code> becomes the number 2134 the moment a tool guesses it is a number. 49,936 of my rows had that problem. JSON keeps it as the string "02134".</li>
+    <li><b>Null and empty look the same.</b> 291,698 notes were null. In CSV they are empty text, the same as a note someone left blank. JSON has a real <code>null</code>.</li>
+    <li><b>JSON has its own trap: big numbers.</b> JavaScript read <code>9007199254740993</code> as <code>9007199254740992</code>, because numbers above 2<sup>53</sup> lose precision. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER">MDN documents the limit</a>. Python kept the exact value. If you have 64-bit ids, send them as strings.</li>
+    <li><b>Nesting.</b> CSV cannot hold a list or an object inside a field without inventing your own encoding. I did not test it, because the format has no rule for it.</li>
+  </ul>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>Compression erased most of the size gap.</b> 46% became 17%. I expected closer to 30%.</li>
+    <li><b>Column lists beat objects.</b> JSON arrays with a header list were 38% smaller than JSON objects as saved and within 6% of CSV after gzip, and still typed.</li>
+    <li><b>NDJSON was slower than one big JSON file.</b> It is built for streaming and appending, not for speed on a file that fits in memory.</li>
+    <li><b>Nearly 1 in 5 lines was broken by one bad assumption.</b> The format was fine. The parser was the problem.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>My data, my mess.</b> I chose how many notes have commas, line breaks and nulls. A table of plain numbers would show a much smaller break rate.</li>
+    <li><b>Flat data only.</b> Real JSON often has nesting, where CSV is not an option at all.</li>
+    <li><b>Memory not measured.</b> Parsed objects take more RAM than the file. I did not compare it.</li>
+    <li><b>Two runtimes, no tuned libraries.</b> Libraries such as simdjson, orjson or Arrow would change the speed ratios. Binary formats were out of scope.</li>
+    <li><b>A busy Mac.</b> Other jobs kept the load average around 5 to 8, so I report the best of 7 runs and read the ratios, not single milliseconds. The size numbers do not depend on load.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the scripts with an AI assistant's help and ran everything myself.</li>
+  </ul>
+
+  <h2>Should you use JSON or CSV?</h2>
+  <ul>
+    <li><b>APIs and data between programs:</b> JSON. It has types, null and nesting, and the parsers are fast.</li>
+    <li><b>Flat tables, exports and spreadsheets:</b> CSV. People can open it anywhere. Use a real parser, quote every field that needs it, and store ids and codes with leading zeros as text.</li>
+    <li><b>Large tables sent as JSON:</b> try the column-list layout. It was close to CSV in size and kept the types.</li>
+    <li><b>Logs and streams:</b> NDJSON. You can append a line without rewriting the file.</li>
+    <li><b>Any file over a network:</b> turn on compression first. It matters more than the format.</li>
+  </ul>
+  <p>If you serve files over HTTP, the <a href="/blog/http-cache-control-test/">Cache-Control test</a> shows how caching decides how often anyone downloads them again.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Is CSV smaller than JSON?</h3><p>Yes, as saved. In my test with 500,000 rows, CSV was 49.9 MB and JSON objects were 91.7 MB, 46% smaller. After gzip, CSV was 13.0 MB and JSON 15.7 MB, only 17% smaller.</p><h3>What is the difference between JSON and CSV?</h3><p>JSON stores typed values (text, numbers, true/false, null) with nesting and key names. CSV stores a flat table of text, one row per line, with a header line for the column names.</p><h3>Which is faster to parse, JSON or CSV?</h3><p>JSON was faster in my test: 478 ms against 1,496 ms in Python, and 210 ms against 467 ms in Node, for 500,000 rows. A CSV reader also gives you text only, so you must convert the types yourself.</p><h3>Why does CSV lose leading zeros?</h3><p>CSV has no types. A field like 02134 is only text, and any tool that guesses types will read it as the number 2134. Keep codes such as zip codes, phone numbers and ids as text, or use JSON.</p><h3>What is NDJSON?</h3><p>NDJSON is JSON with one object per line. It is easy to append to and to stream. In my test it was the same size as JSON objects and slower to read in full than one big JSON file.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>IETF: <a href="https://www.rfc-editor.org/rfc/rfc8259">RFC 8259, The JSON Data Interchange Format</a> (see the section on number interoperability).</li>
+    <li>IETF: <a href="https://www.rfc-editor.org/rfc/rfc4180">RFC 4180, Common Format and MIME Type for CSV Files</a>.</li>
+    <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER">Number.MAX_SAFE_INTEGER</a>.</li>
+    <li>Python docs: <a href="https://docs.python.org/3/library/csv.html">csv module</a> and <a href="https://docs.python.org/3/library/json.html">json module</a>.</li>
+    <li>NDJSON: <a href="https://github.com/ndjson/ndjson-spec">the specification</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-15.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/offset-vs-cursor-pagination-test/"><b>Offset vs cursor pagination tested: 3,000x slower on deep pages, 147 repeated items</b><span>Test · Web performance</span></a><a class="r" href="/blog/http-cache-control-test/"><b>HTTP cache control tested: only 1 of 8 setups was both fast and fresh after a deploy</b><span>Test · Web performance</span></a><a class="r" href="/blog/uuid-v4-vs-v7-test/"><b>UUID v4 vs v7 tested: random IDs made 3 million inserts 13x slower</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
