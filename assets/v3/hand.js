@@ -46,7 +46,7 @@ const bgMat = new THREE.ShaderMaterial({
   fragmentShader: `uniform vec3 uA; uniform vec3 uB; uniform vec2 uFocus; uniform float uAspect; uniform float uDim; varying vec2 vUv;
   void main(){ vec2 p=vUv; vec2 d=(p-uFocus)*vec2(uAspect,1.0); float r=length(d);
     vec3 base=mix(vec3(0.07,0.04,0.19), vec3(0.04,0.025,0.13), p.y*0.3+0.35);
-    vec3 col=base + uA*0.42*exp(-r*r*2.6) + uB*0.22*exp(-pow(length((p-vec2(0.15,0.1))*vec2(uAspect,1.0)),2.0)*3.0);
+    vec3 col=base + uA*0.42*exp(-r*r*2.6) + uB*0.22*exp(-dot((p-vec2(0.15,0.1))*vec2(uAspect,1.0),(p-vec2(0.15,0.1))*vec2(uAspect,1.0))*3.0);
     col*= (1.0-uDim*0.55);
     gl_FragColor=vec4(col,1.0);} `,
 });
@@ -61,7 +61,7 @@ const beamMat = new THREE.ShaderMaterial({
   uniforms: {uColor: {value: new THREE.Color(0x9d7bff)}, uColor2: {value: new THREE.Color(0x5ec8ff)}, uTime: {value: 0}, uAlpha: {value: 1}},
   vertexShader: `varying vec2 vUv; varying float vSeed; attribute float seed; void main(){ vUv=uv; vSeed=seed; gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.0);} `,
   fragmentShader: `uniform vec3 uColor; uniform vec3 uColor2; uniform float uTime; uniform float uAlpha; varying vec2 vUv; varying float vSeed;
-  void main(){ float across = 1.0-abs(vUv.x*2.0-1.0); across = pow(across, 2.2);
+  void main(){ float across = 1.0-abs(vUv.x*2.0-1.0); across = pow(max(across, 0.0), 2.2); // max(): at a beam's edge across can dip below 0, and pow() of a negative is NaN (the black squares)
     float along = smoothstep(0.0,0.08,vUv.y)*(1.0-smoothstep(0.55,1.0,vUv.y));
     float flick = 0.75+0.25*sin(uTime*1.3+vSeed*12.0);
     vec3 col = mix(uColor, uColor2, fract(vSeed*3.7));
@@ -242,6 +242,9 @@ tipGlow.scale.setScalar(0.2); scene.add(tipGlow);
 // ---------- post ----------
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: new URLSearchParams(location.search).has("ms") ? 4 : 0}));
 composer.addPass(new RenderPass(scene, camera));
+// guard before the bloom: replace any NaN/Inf pixel with black and cap very bright ones. The bloom blurs one bad pixel into a big black square.
+composer.addPass(new ShaderPass({uniforms: {tDiffuse: {value: null}}, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); bool bad = any(isnan(c)) || any(isinf(c)); gl_FragColor = bad ? vec4(0.0, 0.0, 0.0, 1.0) : min(c, vec4(64.0)); }'}));
 const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.32, 0.5, 0.82);
 composer.addPass(bloom); composer.addPass(new OutputPass());
 // last step: every pixel fully opaque, so the browser never shows black through a see-through glow pixel (the flicker)
