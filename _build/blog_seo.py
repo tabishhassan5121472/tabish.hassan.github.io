@@ -32,11 +32,12 @@ CLUSTER = {
     "prompt-caching-coding-agents": "ai-coding", "code-mode-tool-calls-test": "ai-coding",
     "ai-slop-design-skills-test": "ai-coding", "ai-agents-business-apps-test": "ai-coding",
     "claude-code-token-usage-small-edits": "ai-coding", "claude-code-prompts-100x-faster": "ai-coding", "claude-code-changes-scope-test": "ai-coding", "ai-code-review-planted-bugs": "ai-coding", "which-claude-model-is-best-for-coding": "ai-coding", "single-agent-vs-multi-agent-test": "ai-coding", "claude-md-file-test": "ai-coding", "claude-code-swift-test": "ai-coding", "lazy-loading-images-test": "web", "brotli-vs-gzip-test": "web", "sqlite-wal-mode-test": "web", "argon2-vs-bcrypt-test": "web", "uuid-v4-vs-v7-test": "web", "http-cache-control-test": "web", "offset-vs-cursor-pagination-test": "web", "json-vs-csv-test": "web",
+    "whatsapp-unknown-callers-screen-feature": "trending",
     "add-subtitles-to-video-offline-mac": "local-ai", "local-llm-macbook-long-context": "local-ai",
     "small-business-website-cost": "business", "how-long-to-build-an-app": "business", "how-much-does-a-mobile-app-cost": "business",
 }
 CLUSTER_NAME = {"ai-coding": "AI coding agents", "local-ai": "Local AI on the Mac",
-                "build-with-ai": "Building apps with AI", "web": "Web performance", "business": "Guides for businesses"}
+                "build-with-ai": "Building apps with AI", "web": "Web performance", "business": "Guides for businesses", "trending": "Trending questions"}
 
 
 def git_date(path):
