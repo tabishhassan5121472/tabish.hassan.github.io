@@ -143,7 +143,7 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tabish Hassan — iOS apps, SaaS, business systems and websites</title>
-<meta name="description" content="Independent developer in Pakistan: {N_APPS} iOS apps on the App Store, {N_SYS} business management systems with live demos, client systems in production, and animated website templates. Available for new projects.">
+<meta name="description" content="Independent developer in Pakistan: {N_APPS} iOS apps, {N_SYS} business systems with live demos, client systems in production and website templates. Open to new projects.">
 <meta name="theme-color" content="#120b2e">
 <meta property="og:title" content="Tabish Hassan — iOS apps, SaaS, business systems and websites">
 <meta property="og:description" content="{N_APPS} iOS apps on the App Store, {N_SYS} business systems with live demos, and production systems for clients. Available for new projects.">
