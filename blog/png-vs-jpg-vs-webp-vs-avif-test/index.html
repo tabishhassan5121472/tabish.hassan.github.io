@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNG vs JPG vs WebP vs AVIF: AVIF 65% smaller than JPG</title>
+<meta name="description" content="We saved 12 images four ways at the same quality. AVIF was 65% smaller than JPG, WebP 56%, and PNG was twice the size of JPG (7.7x for photos).">
+<link rel="canonical" href="https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG">
+<meta property="og:description" content="12 images (photos, screenshots, charts) as PNG, JPG, WebP and AVIF at the same quality score. Median size against JPG: AVIF 0.35x, WebP 0.44x, PNG 2.0x.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/#article", "headline": "PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG", "description": "We saved 12 images four ways at the same quality. AVIF was 65% smaller than JPG, WebP 56%, and PNG was twice the size of JPG (7.7x for photos).", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG", "item": "https://tabishapps.com/blog/png-vs-jpg-vs-webp-vs-avif-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is PNG or JPG smaller?", "acceptedAnswer": {"@type": "Answer", "text": "JPG, at the same quality. In my test of 12 images, PNG was a median 2.0 times the size of JPG, and 7.7 times for photos. PNG is lossless, so it keeps every pixel, which a lossy JPG does not."}}, {"@type": "Question", "name": "What is the difference between PNG and JPG?", "acceptedAnswer": {"@type": "Answer", "text": "PNG is lossless and supports transparency, and suits screenshots, logos and diagrams. JPG is lossy and has no transparency, and suits photographs. JPG throws away detail to make the file small, so sharp text and flat colour can look soft."}}, {"@type": "Question", "name": "Is WebP better than PNG and JPG?", "acceptedAnswer": {"@type": "Answer", "text": "For file size, yes. At the same quality score, WebP was 56% smaller than JPG at the median, and lossless WebP was 56% to 67% smaller than PNG on screenshots and charts. MDN notes its browser support is less broad than PNG and JPG, so keep a fallback."}}, {"@type": "Question", "name": "Is AVIF better than WebP?", "acceptedAnswer": {"@type": "Answer", "text": "Usually smaller, but it encodes slower and the lead shrinks at very high quality. In my test AVIF was the smallest file on all 12 images at 35 dB, and the median AVIF was 65% smaller than JPG against 56% for WebP."}}, {"@type": "Question", "name": "Should I use PNG or JPG for screenshots?", "acceptedAnswer": {"@type": "Answer", "text": "Neither, if the page is on the web: use lossy WebP or AVIF. If you must pick between the two, PNG keeps text sharp, and my JPG screenshots were softer and not always much smaller."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>17 December 2026</span><span>7 min read</span></div>
+  <h1>PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I saved 12 images (4 photos, 4 screenshots, 4 charts) as PNG, JPG, WebP and AVIF. Each lossy file was tuned to the same quality score (PSNR 35 dB), then I compared file sizes.</li>
+    <li><b>The result:</b> the median AVIF file was 65% smaller than the JPG, and WebP was 56% smaller. PNG was about twice the size of JPG, and 7.7 times bigger for photos. AVIF was the smallest on all 12 images.</li>
+    <li><b>The advice:</b> use AVIF or WebP for photos and screenshots, with JPG as the fallback. Keep PNG only where you need lossless pixels, and then try lossless WebP: it was 56% to 67% smaller than PNG on screenshots and charts.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: size of the same image at the same quality, JPG = 1.0x. PNG 2.0x, JPG 1.0x, WebP 0.44x, AVIF 0.35x (median of 12 images). For photos PNG is 7.7 times the size of JPG, 1,282 KB against 141 KB. Lossless WebP is 31 KB against 95 KB for PNG on charts." width="1200" height="675">
+    <figcaption>12 images, four formats, one quality score. Median size relative to JPG.</figcaption>
+  </figure>
+
+  <p class="lede">Every "PNG vs JPG" answer says PNG is lossless and JPG is small. Newer guides add WebP and AVIF. I wanted to see how much smaller they really are when the quality is the same, and whether PNG is ever the right choice for a website.</p>
+
+  <p>Most guides compare formats by features: transparency, animation, support. That matters, but it does not say what you save. The format descriptions are stable and public: see the <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">MDN image file type guide</a>. This test adds the numbers.</p>
+
+  <h2>How did I compare PNG vs JPG vs WebP vs AVIF?</h2>
+  <ul>
+    <li><b>12 images, 3 kinds.</b> Four photographs (three macOS system photos and one sample photo from the Flutter examples), four screenshots of tabishapps.com pages taken with headless Chrome at 1280×800, and four chart cards from my own articles. Photos were shrunk to at most 1600×1200, which is a normal size for a web page. The macOS photos were used only to measure, and are not published here.</li>
+    <li><b>Same quality, not same setting.</b> "Quality 80" means different things in each encoder, so I did not compare settings. For each image and each lossy format, a script searched quality 1 to 100 and kept the smallest file whose PSNR (a standard score of how close it is to the original) was at least 35 dB. That is a common "good enough for the web" level, and my own choice.</li>
+    <li><b>Four formats.</b> PNG (optimised, lossless), JPG, WebP and AVIF. I also saved lossless WebP to compare with PNG.</li>
+    <li><b>Tools.</b> Python 3.9 with Pillow 11.3 (libjpeg, libwebp with method 6, libavif at speed 6), on an Apple M3 Pro. The files are the real encoder output, not estimates.</li>
+  </ul>
+
+  <h2>How much smaller are WebP and AVIF than JPG?</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Image kind (4 each)</th><th>PNG</th><th>JPG</th><th>WebP</th><th>AVIF</th></tr></thead>
+    <tbody>
+      <tr><td>Photographs, average size</td><td>1,282 KB</td><td>141 KB</td><td>90 KB</td><td>69 KB</td></tr>
+      <tr><td>Screenshots, average size</td><td>153 KB</td><td>69 KB</td><td>28 KB</td><td>22 KB</td></tr>
+      <tr><td>Charts, average size</td><td>95 KB</td><td>65 KB</td><td>28 KB</td><td>22 KB</td></tr>
+      <tr><td><b>All 12, total</b></td><td>6,123 KB</td><td>1,099 KB</td><td>585 KB</td><td>452 KB</td></tr>
+      <tr><td><b>Median vs JPG (same quality)</b></td><td>2.0x</td><td>1.0x</td><td>0.44x</td><td>0.35x</td></tr>
+    </tbody>
+  </table></div>
+  <p>On the same quality score, AVIF files were 65% smaller than JPG at the median, and WebP files were 56% smaller. AVIF was the smallest file on all 12 images. Over the whole set, 1.1 MB of JPG became 0.45 MB of AVIF.</p>
+  <p>The gain was biggest on screenshots (AVIF 69% smaller than JPG at the median) and charts (66%). Photos gained less: 52% for AVIF and 36% for WebP. Text and flat colour are exactly where JPG does worst, because its blocks blur sharp edges and need a high quality setting to look clean.</p>
+  <p>Here is the same crop saved four ways, with the size of the full image under each one.</p>
+  <figure>
+    <img src="crops.jpg" alt="Two rows of crops, zoomed 2x, each saved as PNG original, JPG, WebP and AVIF at the same quality score. Screenshot: 135 KB, 73 KB, 29 KB, 19 KB. Photograph: 1,607 KB, 226 KB, 139 KB, 113 KB." width="1200" height="470">
+    <figcaption>Same crop, four formats. Sizes are for the whole image. The JPG screenshot text is a little softer.</figcaption>
+  </figure>
+
+  <h2>Is PNG ever the better choice?</h2>
+  <p>As a lossy replacement, no: PNG is lossless, so it is always the biggest file here. At the median it was twice the size of the JPG. For photos it was 7.7 times the size: 1,282 KB on average, against 141 KB. A photo saved as PNG is one of the most common speed mistakes on small sites. If you are fixing one, see how much <a href="/blog/lazy-loading-images-test/">loading images the right way</a> saves on top.</p>
+  <p>But sometimes you need the exact pixels: a logo, a diagram, a UI mock-up. Then compare PNG with <b>lossless WebP</b>. On my screenshots and charts, lossless WebP was a median 56% and 67% smaller than PNG (31 KB against 95 KB on charts). On photos the gain was small: 19%.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Lossless files</th><th>PNG</th><th>Lossless WebP</th><th>Smaller by (median)</th></tr></thead>
+    <tbody>
+      <tr><td>Photographs</td><td>1,282 KB</td><td>1,034 KB</td><td>19%</td></tr>
+      <tr><td>Screenshots</td><td>153 KB</td><td>74 KB</td><td>56%</td></tr>
+      <tr><td>Charts</td><td>95 KB</td><td>31 KB</td><td>67%</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What surprised me?</h2>
+  <ul>
+    <li><b>At high quality, JPG lost to PNG.</b> I first tried a stricter 40 dB target. On 4 of 12 images JPG could not reach it even at quality 100, because it stores colour at half resolution and sharp coloured text suffers. Counting the files that never reached the target, the JPG was bigger than the PNG on 5 of 12 images (all four charts and one screenshot). WebP and AVIF missed the target on 5 of 12 each. If you need near-perfect text, lossless is the honest answer.</li>
+    <li><b>AVIF's lead is not fixed.</b> At 35 dB it won 12 of 12. At the stricter 40 dB it beat WebP on only 7 of 12 images.</li>
+    <li><b>Encoding costs differ a lot.</b> For one 1600×900 photo at the chosen quality, JPG took 7 ms to encode, AVIF 81 ms and WebP (method 6) 165 ms. That is one image, best of 3, on a busy Mac, so read it as "milliseconds against tenths of a second", not a benchmark.</li>
+    <li><b>The smooth photo was almost free.</b> One photo is a smooth sky gradient: JPG 13 KB, AVIF 3 KB. The other three photos were 79 to 244 KB as JPG.</li>
+  </ul>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>PSNR is not what your eyes see.</b> It measures pixel error. AVIF and WebP can look better or worse than JPG at the same PSNR. The crops above show the same quality on a few pixels, not a full visual study. Perceptual scores such as SSIM would give different gaps.</li>
+    <li><b>12 images.</b> They are mine. A set of product photos, or art with grain, could change the ratios. The ranking was steady (AVIF smallest on 12 of 12 at 35 dB), the percentages are not universal.</li>
+    <li><b>Pillow's encoders.</b> Other tools (mozjpeg, cwebp, avifenc, Squoosh) with other settings give other sizes. JPG with mozjpeg, for example, is smaller than the plain libjpeg I used.</li>
+    <li><b>Not tested:</b> transparency, animation, JPEG XL, colour profiles, HDR, and decode speed in a browser.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the scripts with an AI assistant's help and ran everything myself.</li>
+  </ul>
+
+  <h2>Which image format should you use?</h2>
+  <ul>
+    <li><b>Photos on a web page:</b> AVIF first, WebP next, JPG as the fallback. A <code>&lt;picture&gt;</code> element lets the browser pick the first one it supports (see <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/picture">MDN on responsive images</a>).</li>
+    <li><b>Screenshots and charts:</b> WebP or AVIF lossy for blog and docs pages. At the median they were 2.3 to 3.2 times smaller than JPG, and the text was cleaner.</li>
+    <li><b>Logos and diagrams that must be exact:</b> SVG when the art is vector, otherwise lossless WebP before PNG.</li>
+    <li><b>Email, documents, old tools:</b> JPG and PNG still open everywhere.</li>
+    <li><b>Check support first.</b> <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">MDN</a> says WebP and AVIF have less browser support than JPG and PNG, and advises fallbacks. Check the support table against your own visitors.</li>
+  </ul>
+  <p>Once the files are small, compression for text matters too: our <a href="/blog/brotli-vs-gzip-test/">gzip and Brotli test</a> covers HTML, CSS and JavaScript.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Is PNG or JPG smaller?</h3><p>JPG, at the same quality. In my test of 12 images, PNG was a median 2.0 times the size of JPG, and 7.7 times for photos. PNG is lossless, so it keeps every pixel, which a lossy JPG does not.</p><h3>What is the difference between PNG and JPG?</h3><p>PNG is lossless and supports transparency, and suits screenshots, logos and diagrams. JPG is lossy and has no transparency, and suits photographs. JPG throws away detail to make the file small, so sharp text and flat colour can look soft.</p><h3>Is WebP better than PNG and JPG?</h3><p>For file size, yes. At the same quality score, WebP was 56% smaller than JPG at the median, and lossless WebP was 56% to 67% smaller than PNG on screenshots and charts. MDN notes its browser support is less broad than PNG and JPG, so keep a fallback.</p><h3>Is AVIF better than WebP?</h3><p>Usually smaller, but it encodes slower and the lead shrinks at very high quality. In my test AVIF was the smallest file on all 12 images at 35 dB, and the median AVIF was 65% smaller than JPG against 56% for WebP.</p><h3>Should I use PNG or JPG for screenshots?</h3><p>Neither, if the page is on the web: use lossy WebP or AVIF. If you must pick between the two, PNG keeps text sharp, and my JPG screenshots were softer and not always much smaller.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">Image file type and format guide</a>.</li>
+    <li>Google: <a href="https://developers.google.com/speed/webp">WebP, an image format for the web</a>.</li>
+    <li>Alliance for Open Media: <a href="https://aomediacodec.github.io/av1-avif/">AV1 Image File Format (AVIF) specification</a>.</li>
+    <li>W3C: <a href="https://www.w3.org/TR/png-3/">Portable Network Graphics (PNG) Specification, Third Edition</a>.</li>
+    <li>Pillow: <a href="https://pillow.readthedocs.io/en/stable/handbook/image-file-formats.html">image file formats handbook</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-17.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/json-vs-csv-test/"><b>JSON vs CSV tested: CSV is 46% smaller, but only 17% after gzip</b><span>Test · Web performance</span></a><a class="r" href="/blog/offset-vs-cursor-pagination-test/"><b>Offset vs cursor pagination tested: 3,000x slower on deep pages, 147 repeated items</b><span>Test · Web performance</span></a><a class="r" href="/blog/http-cache-control-test/"><b>HTTP cache control tested: only 1 of 8 setups was both fast and fresh after a deploy</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
