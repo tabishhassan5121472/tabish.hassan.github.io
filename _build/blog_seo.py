@@ -35,6 +35,7 @@ CLUSTER = {
     "whatsapp-unknown-callers-screen-feature": "trending",
     "ofgem-rate-rise-ev-drivers": "trending",
     "stratospheric-warming-forecast-january-2027": "trending",
+    "roblox-replay-2026": "trending",
     "add-subtitles-to-video-offline-mac": "local-ai", "local-llm-macbook-long-context": "local-ai",
     "small-business-website-cost": "business", "how-long-to-build-an-app": "business", "how-much-does-a-mobile-app-cost": "business", "how-much-does-it-cost-to-keep-a-website-running": "business",
 }
