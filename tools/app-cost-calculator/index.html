@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Cost Calculator: estimate your mobile app's price (2026)</title>
+<meta name="description" content="Free app cost calculator. Pick your platforms, screens and features, set an hourly rate, and get hours, price, timeline and yearly upkeep. Every number is shown.">
+<link rel="canonical" href="https://tabishapps.com/tools/app-cost-calculator/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="App Cost Calculator: what will your app really cost?">
+<meta property="og:description" content="Pick platforms, screens and features. Get hours, price, timeline and yearly upkeep, with the maths shown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tabishapps.com/tools/app-cost-calculator/">
+<meta property="og:image" content="https://tabishapps.com/tools/app-cost-calculator/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/tools/app-cost-calculator/card.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/th.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<style>
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}
+.calc{margin:28px 0 10px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.calc h2{margin:0 0 14px!important;font-size:21px!important}
+.calc fieldset{border:0;margin:0 0 22px;padding:0}
+.calc legend{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;line-height:1.35;background:var(--bone)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--cobalt-soft)}
+.opt input{margin:3px 0 0;accent-color:var(--cobalt);flex:0 0 auto}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.row input[type=range]{flex:1;min-width:180px;accent-color:var(--cobalt)}
+.num{width:92px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:600 16px var(--mono);background:var(--bone)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--bone);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.result{position:sticky;bottom:12px;margin:24px 0 0;padding:22px 24px;border-radius:18px;background:var(--night);color:var(--bone)}
+.result .big{font:700 clamp(30px,6vw,44px)/1.05 var(--display);margin:4px 0 6px}
+.result .lbl{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#b9b8b0}
+.result .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+.result .grid b{display:block;font:700 19px var(--display)}
+.result .tip{margin:12px 0 0;font-size:14px;color:#d6d5cf}
+.result button{margin-top:12px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:14px;color:var(--bone)}
+.result button:hover{border-color:var(--lime);color:var(--lime)}
+#breakdown td:last-child,#breakdown th:last-child,#rates td:last-child,#rates th:last-child{text-align:right;padding-right:0;white-space:nowrap}
+@media (max-height:900px){.result{position:static}}
+@media (max-width:600px){.calc{padding:16px}.result{position:static}.result .grid{grid-template-columns:1fr 1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://tabishapps.com/tools/app-cost-calculator/#app","name":"App Cost Calculator","url":"https://tabishapps.com/tools/app-cost-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate the hours, price, timeline and yearly maintenance of a mobile app from its platforms, screens and features.","author":{"@id":"https://tabishapps.com/#me"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tabishapps.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://tabishapps.com/tools/"},{"@type":"ListItem","position":3,"name":"App Cost Calculator","item":"https://tabishapps.com/tools/app-cost-calculator/"}]},
+{"@type":"Person","@id":"https://tabishapps.com/#me","name":"Tabish Hassan","url":"https://tabishapps.com/about/","jobTitle":"Software developer"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is the app cost calculated?","acceptedAnswer":{"@type":"Answer","text":"Each feature has a low and a high number of hours. The calculator adds them, multiplies the app-side work for a second platform, adds 30% for testing and project management, and multiplies the hours by your hourly rate."}},
+{"@type":"Question","name":"How much does a simple app cost?","acceptedAnswer":{"@type":"Answer","text":"With about 8 screens, one platform and no accounts or payments, the calculator gives roughly 180 to 400 hours. At $37 an hour that is about $7,000 to $15,000. Clutch says most app projects it reviewed cost $10,000 to $49,999."}},
+{"@type":"Question","name":"What hourly rate should I use?","acceptedAnswer":{"@type":"Answer","text":"Use the rate in your quotes if you have one. Otherwise the presets use the middle of published ranges: Clutch lists $25 to $49 an hour for app development, and Netguru lists $50 to $100 for Eastern Europe, $80 to $150 for Western Europe and $150 to $250 for the US."}},
+{"@type":"Question","name":"How much does app maintenance cost per year?","acceptedAnswer":{"@type":"Answer","text":"Netguru puts it at 15% to 20% of the build cost each year, and up to 25% in a second figure. The calculator shows 15% to 25% of the middle of your estimate."}}
+]}]}
+</script>
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="/" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="/tools/">Tools</a></li><li><a href="/blog/">Blog</a></li><li><a href="/">Home</a></li></ul>
+</div></header>
+
+<main class="article"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Tools</a><span>›</span><span>App Cost Calculator</span></nav>
+  <div class="meta mono"><span>Free tool</span><span>Updated 19 December 2026</span><span>No sign-up</span></div>
+  <h1>App Cost Calculator</h1>
+  <p class="lede">Pick what your app needs and set an hourly rate. You get the hours, a price range, a timeline and the yearly upkeep. Every number comes from a table you can read below, so you can check the maths or change it.</p>
+
+  <form class="calc" id="calc" onsubmit="return false">
+    <fieldset>
+      <legend>1. Platforms</legend>
+      <div class="seg" id="platforms"></div>
+    </fieldset>
+    <fieldset>
+      <legend>2. Number of screens</legend>
+      <div class="row"><input type="range" id="screens" min="1" max="60" value="10" aria-label="Number of screens"><input class="num" type="number" id="screensN" min="1" max="200" value="10" aria-label="Number of screens"></div>
+      <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Count every distinct page: sign-in, home, list, detail, settings, checkout. A small app has 5 to 10, a medium one 15 to 30.</p>
+    </fieldset>
+    <fieldset>
+      <legend>3. Features</legend>
+      <div class="seg" id="features"></div>
+    </fieldset>
+    <fieldset>
+      <legend>4. Hourly rate (USD)</legend>
+      <div class="row"><input class="num" type="number" id="rate" min="5" max="500" value="37" aria-label="Hourly rate in US dollars"><span style="font-size:15px;color:var(--muted)">per hour</span></div>
+      <div class="chips" id="ratechips"></div>
+    </fieldset>
+    <fieldset style="margin:0">
+      <legend>5. Team size</legend>
+      <div class="row"><input type="range" id="team" min="1" max="6" value="2" aria-label="Team size"><input class="num" type="number" id="teamN" min="1" max="20" value="2" aria-label="Team size"><span style="font-size:15px;color:var(--muted)">people working full time</span></div>
+    </fieldset>
+
+    <div class="result" aria-live="polite">
+      <div class="lbl">Estimated build cost</div>
+      <div class="big" id="cost">–</div>
+      <div id="hours" style="font-size:15px;color:#d6d5cf"></div>
+      <div class="grid">
+        <div><span class="lbl">Timeline</span><b id="weeks">–</b></div>
+        <div><span class="lbl">Upkeep per year</span><b id="upkeep">–</b></div>
+        <div><span class="lbl">Size</span><b id="tier">–</b></div>
+      </div>
+      <p class="tip" id="tip"></p>
+      <button type="button" id="share">Copy link to this estimate</button>
+    </div>
+  </form>
+
+  <h2>Where your hours go</h2>
+  <div class="table-scroll"><table id="breakdown"><thead><tr><th>Item</th><th>Hours</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>The same app at other hourly rates</h2>
+  <p>The rate changes the price more than any feature. Here is your app, with the same hours, at the middle of each published range.</p>
+  <div class="table-scroll"><table id="rates"><thead><tr><th>Rate</th><th>Where it comes from</th><th>Price</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>How the calculator works</h2>
+  <ul>
+    <li><b>Hours per feature.</b> Each feature has a low and a high number of hours, shown in the table below. The low end is a team that has built the feature before. The high end allows for design changes and harder edge cases.</li>
+    <li><b>Platforms.</b> iPhone and Android with one shared codebase adds 25% to the app-side work. Two separate native apps adds 80%. Server work, like the admin panel and the backend, is built once, so it is not multiplied.</li>
+    <li><b>Testing and management.</b> 30% is added on top for testing, store releases, meetings and fixes. In the timelines I studied for <a href="/blog/how-long-to-build-an-app/">how long an app takes</a>, coding was only about half the calendar.</li>
+    <li><b>Timeline.</b> Hours divided by the team size times 30 productive hours a week. Adding people does not shrink a project in a straight line, so treat a big team's timeline as the best case.</li>
+    <li><b>Upkeep.</b> 15% to 25% of the middle of the build estimate, every year after launch, based on the maintenance figures Netguru publishes.</li>
+  </ul>
+  <div class="table-scroll"><table id="hourtable"><thead><tr><th>Feature</th><th>Low</th><th>High</th></tr></thead><tbody></tbody></table></div>
+  <div class="note"><p><b>Limits.</b> The feature hours are estimates from building apps, not a survey. Real quotes depend on the design, the team and how often the plan changes. Use this to get a sense of the size before you ask for quotes, then compare quotes by their hours and rate, not only the total. More on that in <a href="/blog/how-much-does-a-mobile-app-cost/">how much a mobile app costs</a>.</p></div>
+
+  <h2>FAQ</h2>
+  <section class="faq">
+    <h3>How is the app cost calculated?</h3><p>Each feature has a low and a high number of hours. The calculator adds them, multiplies the app-side work for a second platform, adds 30% for testing and project management, and multiplies the hours by your hourly rate.</p>
+    <h3>How much does a simple app cost?</h3><p>With about 8 screens, one platform and no accounts or payments, the calculator gives roughly 180 to 400 hours. At $37 an hour that is about $7,000 to $15,000. Clutch says most app projects it reviewed cost $10,000 to $49,999.</p>
+    <h3>What hourly rate should I use?</h3><p>Use the rate in your quotes if you have one. Otherwise the presets use the middle of published ranges: Clutch lists $25 to $49 an hour for app development, and Netguru lists $50 to $100 for Eastern Europe, $80 to $150 for Western Europe and $150 to $250 for the US.</p>
+    <h3>How much does app maintenance cost per year?</h3><p>Netguru puts it at 15% to 20% of the build cost each year, and up to 25% in a second figure. The calculator shows 15% to 25% of the middle of your estimate.</p>
+  </section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Clutch, updated 21 September 2026: <a href="https://clutch.co/app-developers/resources/how-much-does-app-development-cost">Mobile App Pricing Guide</a> (typical project range, hourly rates).</li>
+    <li>Netguru, updated 27 November 2026: <a href="https://www.netguru.com/blog/mobile-app-development-cost-how-to-estimate-your-mobile-project">Mobile App Development Cost: 2026 Complete Guide</a> (regional rates, complexity tiers, maintenance).</li>
+  </ul>
+  <p style="font-size:15px;color:var(--muted)">Nothing you enter leaves your browser. The share link only stores your choices in the address.</p>
+
+  <section class="related"><h2 style="font-size:24px;margin:34px 0 12px">Read next</h2>
+    <a class="r" href="/blog/how-much-does-a-mobile-app-cost/" style="display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit"><b style="display:block;font-size:17px">How much does a mobile app cost? $10k–$300k+</b><span style="font-size:14px;color:var(--muted)">Why published prices disagree, and how to budget</span></a>
+    <a class="r" href="/blog/how-long-to-build-an-app/" style="display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit"><b style="display:block;font-size:17px">How long does it take to build an app?</b><span style="font-size:14px;color:var(--muted)">3 to 10 months, and coding is only half of it</span></a>
+  </section>
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="/tools/">Tools</a> · <a href="/blog/">Blog</a> · <a href="/">Main site</a></span>
+</div></footer>
+
+<script>
+(() => {
+  const PLATFORMS = [
+    {id: 'ios', name: 'iPhone only', note: 'one platform', m: 1},
+    {id: 'android', name: 'Android only', note: 'one platform', m: 1},
+    {id: 'cross', name: 'Both, shared code', note: 'Flutter or React Native, +25%', m: 1.25},
+    {id: 'native', name: 'Both, two native apps', note: 'Swift and Kotlin, +80%', m: 1.8},
+  ];
+  // Hours: [low, high]. app: true means app-side work, multiplied for a second platform.
+  const BASE = {name: 'Project setup, navigation, store release', l: 60, h: 120, app: true};
+  const SCREEN = {l: 10, h: 24};
+  const FEATURES = [
+    {id: 'login', name: 'Accounts and login', note: 'email sign-up, reset password', l: 40, h: 80, app: true, on: true},
+    {id: 'social', name: 'Sign in with Apple or Google', l: 16, h: 32, app: true},
+    {id: 'pay', name: 'Payments or subscriptions', note: 'Stripe or in-app purchase', l: 40, h: 100, app: true},
+    {id: 'push', name: 'Push notifications', l: 16, h: 40, app: true},
+    {id: 'maps', name: 'Maps and location', l: 24, h: 60, app: true},
+    {id: 'chat', name: 'Chat or real-time messages', l: 80, h: 200, app: true},
+    {id: 'media', name: 'Photo or video upload', l: 24, h: 60, app: true},
+    {id: 'offline', name: 'Works offline, syncs later', l: 60, h: 160, app: true},
+    {id: 'i18n', name: 'More than one language', l: 16, h: 40, app: true},
+    {id: 'analytics', name: 'Analytics and crash reports', l: 8, h: 20, app: true},
+    {id: 'backend', name: 'Custom server and database', note: 'your own API', l: 120, h: 300, app: false},
+    {id: 'admin', name: 'Web admin panel', note: 'manage users and content', l: 80, h: 200, app: false},
+    {id: 'integr', name: 'Link to an existing system', note: 'booking, CRM, accounting', l: 30, h: 80, app: false},
+  ];
+  const RATES = [
+    {r: 37, label: 'Clutch app developers', src: 'middle of $25–$49, Clutch'},
+    {r: 75, label: 'Eastern Europe', src: 'middle of $50–$100, Netguru'},
+    {r: 115, label: 'Western Europe', src: 'middle of $80–$150, Netguru'},
+    {r: 200, label: 'United States', src: 'middle of $150–$250, Netguru'},
+  ];
+  const OVERHEAD = 0.30, WEEK_HOURS = 30;
+
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const short = n => n >= 1e6 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M' : n >= 1000 ? '$' + Math.round(n / 1000) + 'k' : money(n);
+  const round = (n, step) => Math.round(n / step) * step;
+
+  $('platforms').innerHTML = PLATFORMS.map((p, i) =>
+    `<label class="opt"><input type="radio" name="platform" value="${p.id}"${i === 0 ? ' checked' : ''}><span>${p.name}<small>${p.note}</small></span></label>`).join('');
+  $('features').innerHTML = FEATURES.map(f =>
+    `<label class="opt"><input type="checkbox" name="f" value="${f.id}"${f.on ? ' checked' : ''}><span>${f.name}${f.note ? `<small>${f.note}</small>` : ''}</span></label>`).join('');
+  $('ratechips').innerHTML = RATES.map(r => `<button type="button" class="chip" data-r="${r.r}">$${r.r} · ${r.label}</button>`).join('');
+  $('hourtable').querySelector('tbody').innerHTML =
+    [BASE, {name: 'Each screen (design, build, test)', ...SCREEN}, ...FEATURES]
+      .map(f => `<tr><td>${f.name}</td><td>${f.l}</td><td>${f.h}</td></tr>`).join('') +
+    `<tr><td>Testing and management</td><td colspan="2">+${OVERHEAD * 100}% of the total</td></tr>`;
+
+  // Restore choices from the address, so a shared link shows the same estimate.
+  const q = new URLSearchParams(location.search);
+  if (q.has('p')) {
+    const p = document.querySelector(`input[name=platform][value="${q.get('p')}"]`); if (p) p.checked = true;
+    const on = (q.get('f') || '').split(',');
+    document.querySelectorAll('input[name=f]').forEach(c => c.checked = on.includes(c.value));
+    const clamp = (v, lo, hi, d) => { v = parseInt(v, 10); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+    $('screensN').value = $('screens').value = clamp(q.get('s'), 1, 200, 10);
+    $('rate').value = clamp(q.get('r'), 5, 500, 37);
+    $('teamN').value = $('team').value = clamp(q.get('t'), 1, 20, 2);
+  }
+
+  function calc() {
+    const plat = PLATFORMS.find(p => p.id === document.querySelector('input[name=platform]:checked').value);
+    const screens = Math.max(1, parseInt($('screensN').value, 10) || 1);
+    const rate = Math.max(1, parseFloat($('rate').value) || 37);
+    const team = Math.max(1, parseInt($('teamN').value, 10) || 1);
+    const chosen = FEATURES.filter(f => document.querySelector(`input[name=f][value="${f.id}"]`).checked);
+
+    const items = [BASE, {name: `${screens} screens`, l: SCREEN.l * screens, h: SCREEN.h * screens, app: true}, ...chosen];
+    const rows = items.map(f => ({name: f.name, l: f.app ? f.l * plat.m : f.l, h: f.app ? f.h * plat.m : f.h}));
+    const sub = rows.reduce((a, r) => [a[0] + r.l, a[1] + r.h], [0, 0]);
+    const over = [sub[0] * OVERHEAD, sub[1] * OVERHEAD];
+    const hl = round(sub[0] + over[0], 10), hh = round(sub[1] + over[1], 10);
+    const mid = (hl + hh) / 2;
+    const cl = round(hl * rate, 500), ch = round(hh * rate, 500);
+    const midCost = (cl + ch) / 2;
+
+    $('cost').textContent = `${money(cl)} – ${money(ch)}`;
+    $('hours').textContent = `${hl.toLocaleString('en-US')} to ${hh.toLocaleString('en-US')} hours at $${rate} an hour`;
+    const wl = Math.ceil(hl / (team * WEEK_HOURS)), wh = Math.ceil(hh / (team * WEEK_HOURS));
+    $('weeks').textContent = wh <= 8 ? `${wl}–${wh} weeks` : `${Math.max(1, Math.round(wl / 4.33))}–${Math.round(wh / 4.33)} months`;
+    $('upkeep').textContent = `${short(midCost * 0.15)}–${short(midCost * 0.25)}`;
+    $('tier').textContent = mid < 500 ? 'Small' : mid < 1500 ? 'Medium' : 'Large';
+    $('tip').textContent = midCost <= 50000
+      ? 'Inside the $10,000–$49,999 range where Clutch says most app projects land.'
+      : chosen.length > 4 ? 'Above the range where most projects land. Building a first version with fewer features is the quickest way to bring it down.'
+      : 'Above the $10,000–$49,999 range where Clutch says most app projects land. A lower rate or fewer screens brings it down.';
+
+    $('breakdown').querySelector('tbody').innerHTML =
+      rows.map(r => `<tr><td>${r.name}</td><td>${Math.round(r.l)}–${Math.round(r.h)}</td></tr>`).join('') +
+      `<tr><td>Testing and management (+30%)</td><td>${Math.round(over[0])}–${Math.round(over[1])}</td></tr>` +
+      `<tr><th>Total</th><th>${hl.toLocaleString('en-US')}–${hh.toLocaleString('en-US')}</th></tr>`;
+    $('rates').querySelector('tbody').innerHTML = RATES.map(r =>
+      `<tr><td>$${r.r}/h</td><td>${r.label} (${r.src})</td><td>${short(round(hl * r.r, 500))}–${short(round(hh * r.r, 500))}</td></tr>`).join('');
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.r === rate)));
+
+    const p = new URLSearchParams({p: plat.id, s: screens, f: chosen.map(f => f.id).join(','), r: rate, t: team});
+    history.replaceState(null, '', '?' + p.toString());
+  }
+
+  const pair = (a, b) => { $(a).addEventListener('input', () => { $(b).value = $(a).value; calc(); }); $(b).addEventListener('input', () => { $(a).value = $(b).value; calc(); }); };
+  pair('screens', 'screensN'); pair('team', 'teamN');
+  $('calc').addEventListener('change', calc);
+  $('rate').addEventListener('input', calc);
+  $('ratechips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { $('rate').value = c.dataset.r; calc(); } });
+  $('share').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; }
+    catch { $('share').textContent = 'Copy the address bar to share'; }
+    setTimeout(() => $('share').textContent = 'Copy link to this estimate', 2000);
+  });
+  calc();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

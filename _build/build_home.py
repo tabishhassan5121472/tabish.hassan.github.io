@@ -293,7 +293,7 @@ page = f'''<!doctype html>
     <p class="word" aria-hidden="true">TABISH</p>
     <div class="foot">
       <span>© <span id="year">2026</span> Tabish Hassan</span>
-      <nav aria-label="Footer"><a href="services/">Services</a><a href="websites/">Websites for businesses</a><a href="blog/">Blog</a><a href="apps/">iPhone apps</a><a href="about/">About</a><a href="mlx-caption/">MLX Caption</a><a href="{STORE}">Sass Products Hub</a><a href="privacy-policy.html">App privacy</a><a href="terms-of-service.html">App terms</a><a href="support.html">App support</a></nav>
+      <nav aria-label="Footer"><a href="services/">Services</a><a href="websites/">Websites for businesses</a><a href="blog/">Blog</a><a href="tools/">Free tools</a><a href="apps/">iPhone apps</a><a href="about/">About</a><a href="mlx-caption/">MLX Caption</a><a href="{STORE}">Sass Products Hub</a><a href="privacy-policy.html">App privacy</a><a href="terms-of-service.html">App terms</a><a href="support.html">App support</a></nav>
     </div>
   </footer>
 </section>

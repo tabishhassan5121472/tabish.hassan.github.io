@@ -32,7 +32,9 @@ p{{margin:18px 0 0;font-size:30px;line-height:1.3;color:#444}}
         png = Path(tmp) / "card.png"
         subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                         "--blink-settings=preferredColorScheme=1", "--window-size=1200,630",
-                        f"--screenshot={png}", f"file://{src}"], check=True, capture_output=True)
+                        f"--screenshot={png}", f"file://{src}"], capture_output=True)
+        if not png.exists():  # Chrome can exit non-zero on teardown after writing the file
+            raise SystemExit("Chrome did not write the card")
         subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "85", str(png),
                         "--out", str(out_dir / "card.jpg")], check=True, capture_output=True)
     idx = out_dir / "index.html"
