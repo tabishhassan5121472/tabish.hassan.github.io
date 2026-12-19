@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Cost Calculator: first year and yearly cost (2026)</title>
+<meta name="description" content="Free website cost calculator. Choose how it is built, the pages, email and extras, and see the first-year and yearly cost, priced from each vendor's own page.">
+<link rel="canonical" href="https://tabishapps.com/tools/website-cost-calculator/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="Website Cost Calculator: what will your website really cost?">
+<meta property="og:description" content="Builder, WordPress, freelancer or agency. See the first year and every year after, with each price sourced.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tabishapps.com/tools/website-cost-calculator/">
+<meta property="og:image" content="https://tabishapps.com/tools/website-cost-calculator/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/tools/website-cost-calculator/card.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/th.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<style>
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}
+.calc{margin:28px 0 10px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.calc h2{margin:0 0 14px!important;font-size:21px!important}
+.calc fieldset{border:0;margin:0 0 22px;padding:0}
+.calc legend{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;line-height:1.35;background:var(--bone)}
+.opt:has(input:checked){border-color:var(--ink);background:var(--cobalt-soft)}
+.opt input{margin:3px 0 0;accent-color:var(--cobalt);flex:0 0 auto}
+.opt small{display:block;color:var(--muted);font-size:13px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.row input[type=range]{flex:1;min-width:180px;accent-color:var(--cobalt)}
+.num{width:92px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:600 16px var(--mono);background:var(--bone)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:var(--bone);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+.result{position:sticky;bottom:12px;margin:24px 0 0;padding:22px 24px;border-radius:18px;background:var(--night);color:var(--bone)}
+.result .big{font:700 clamp(30px,6vw,44px)/1.05 var(--display);margin:4px 0 6px}
+.result .lbl{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#b9b8b0}
+.result .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+.result .grid b{display:block;font:700 19px var(--display)}
+.result .tip{margin:12px 0 0;font-size:14px;color:#d6d5cf}
+.result button{margin-top:12px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font-size:14px;color:var(--bone)}
+.result button:hover{border-color:var(--lime);color:var(--lime)}
+@media (max-height:900px){.result{position:static}}
+@media (max-width:600px){.calc{padding:16px}.result{position:static}.result .grid{grid-template-columns:1fr 1fr}}
+</style>
+<style>#breakdown td:not(:first-child),#breakdown th:not(:first-child),#waysTable td:not(:first-child),#waysTable th:not(:first-child){text-align:right;white-space:nowrap}.hide{display:none!important}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://tabishapps.com/tools/website-cost-calculator/#app","name":"Website Cost Calculator","url":"https://tabishapps.com/tools/website-cost-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate the first-year and yearly cost of a small business website: builder, WordPress, freelancer or agency, with email, booking, shop and maintenance.","author":{"@id":"https://tabishapps.com/#me"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tabishapps.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://tabishapps.com/tools/"},{"@type":"ListItem","position":3,"name":"Website Cost Calculator","item":"https://tabishapps.com/tools/website-cost-calculator/"}]},
+{"@type":"Person","@id":"https://tabishapps.com/#me","name":"Tabish Hassan","url":"https://tabishapps.com/about/","jobTitle":"Software developer"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does a small business website cost?","acceptedAnswer":{"@type":"Answer","text":"On a website builder, a simple site with one email address comes to about $230 to $290 in the first year. A freelancer charges roughly $1,000 to $5,000 to build one, and Clutch says most agency projects cost under $10,000. Running costs come on top."}},
+{"@type":"Question","name":"How much does a website cost per year after launch?","acceptedAnswer":{"@type":"Answer","text":"About $150 to $550 a year for the domain and a builder plan or hosting, plus about $84 per email user. A maintenance plan adds $300 to $1,800 a year if someone else does the updates."}},
+{"@type":"Question","name":"Why is the first year different from later years?","acceptedAnswer":{"@type":"Answer","text":"Builders often include the domain free for the first year, WordPress hosts sell intro prices that renew at three to five times more, and a build fee or premium theme is paid once."}},
+{"@type":"Question","name":"How are the prices in the calculator sourced?","acceptedAnswer":{"@type":"Answer","text":"Each price comes from the vendor's own pricing page, checked in November and December 2026: Squarespace, Wix, Shopify, Hostinger, SiteGround, Porkbun, Namecheap, Google Workspace, Calendly, UpdraftPlus and Wordfence. Build fees use hourly rates published by Upwork and Clutch."}}
+]}]}
+</script>
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="/" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="/tools/">Tools</a></li><li><a href="/blog/">Blog</a></li><li><a href="/">Home</a></li></ul>
+</div></header>
+
+<main class="article"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Tools</a><span>›</span><span>Website Cost Calculator</span></nav>
+  <div class="meta mono"><span>Free tool</span><span>Updated 19 December 2026</span><span>No sign-up</span></div>
+  <h1>Website Cost Calculator</h1>
+  <p class="lede">Choose how your website is built and what it needs. You get the cost of the first year and of every year after, with each price taken from the vendor's own page. The tables below show every line, so you can see where the money goes.</p>
+
+  <form class="calc" id="calc" onsubmit="return false">
+    <fieldset>
+      <legend>Who builds it</legend>
+      <div class="seg" id="ways"></div>
+    </fieldset>
+    <fieldset>
+      <legend>What kind of site</legend>
+      <div class="seg" id="kinds"></div>
+    </fieldset>
+    <fieldset id="pagesBox">
+      <legend>Number of pages</legend>
+      <div class="row"><input type="range" id="pages" min="1" max="40" value="5" aria-label="Number of pages"><input class="num" type="number" id="pagesN" min="1" max="200" value="5" aria-label="Number of pages"></div>
+      <p style="font-size:14px;color:var(--muted);margin:8px 0 0">Home, about, services, contact and a menu or price list is 5. Shop product pages do not count: the shop is priced as one feature.</p>
+    </fieldset>
+    <fieldset id="rateBox">
+      <legend>Hourly rate of the builder (USD)</legend>
+      <div class="row"><input class="num" type="number" id="rate" min="5" max="500" value="32" aria-label="Hourly rate in US dollars"><span style="font-size:15px;color:var(--muted)">per hour</span></div>
+      <div class="chips" id="ratechips"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Business email addresses</legend>
+      <div class="row"><input type="range" id="email" min="0" max="20" value="1" aria-label="Email users"><input class="num" type="number" id="emailN" min="0" max="200" value="1" aria-label="Email users"><span style="font-size:15px;color:var(--muted)">people, at about $7 each a month</span></div>
+    </fieldset>
+    <fieldset id="salesBox">
+      <legend>Online sales</legend>
+      <div class="row"><span style="font-size:15px">Sales per month $</span><input class="num" type="number" id="sales" min="0" max="10000000" value="2000" aria-label="Online sales per month in US dollars" style="width:110px"><span style="font-size:15px">average order $</span><input class="num" type="number" id="order" min="1" max="100000" value="50" aria-label="Average order value in US dollars"></div>
+    </fieldset>
+    <fieldset style="margin:0">
+      <legend>Extras</legend>
+      <div class="seg" id="extras"></div>
+    </fieldset>
+
+    <div class="result" aria-live="polite">
+      <div class="lbl">First year</div>
+      <div class="big" id="y1">–</div>
+      <div id="y1note" style="font-size:15px;color:#d6d5cf"></div>
+      <div class="grid">
+        <div><span class="lbl">Each year after</span><b id="y2">–</b></div>
+        <div><span class="lbl">Per month after</span><b id="mo">–</b></div>
+        <div><span class="lbl">Card fees a year</span><b id="fees">–</b></div>
+      </div>
+      <p class="tip" id="tip"></p>
+      <button type="button" id="share">Copy link to this estimate</button>
+    </div>
+  </form>
+
+  <h2>Line by line</h2>
+  <div class="table-scroll"><table id="breakdown"><thead><tr><th>Item</th><th>First year</th><th>Each year after</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>The same site, built four ways</h2>
+  <p>Your choices above, priced for each way of building. Paid builds use the middle of the published rate for that kind of builder.</p>
+  <div class="table-scroll"><table id="waysTable"><thead><tr><th>Who builds it</th><th>First year</th><th>Each year after</th></tr></thead><tbody></tbody></table></div>
+
+  <h2>How the calculator works</h2>
+  <ul>
+    <li><b>Builder plans.</b> A brochure site uses Squarespace Basic ($12 a month) to Wix Light (about $17). A site with booking uses Squarespace Core ($17) to Wix Core (about $29), the plans that take payments. A shop uses Shopify Basic ($19). All billed yearly. Builders include the domain free for the first year on yearly plans.</li>
+    <li><b>WordPress hosting.</b> The first year uses intro prices of $1.99 to $3.99 a month, which need a 12 to 48 month prepay. Later years use the renewal price of $9.99 to $17.99 a month. Paid builds use the renewal price from the start, because the builder chooses the plan.</li>
+    <li><b>Build fee.</b> Hours times rate. A site takes 20 to 40 hours to set up, plus 4 to 10 hours per page, 8 to 20 hours for booking, 30 to 80 hours for a shop, and 10 to 30 hours for a second language. For a 5-page site at $32 an hour that is about $1,300 to $2,900, inside the $1,000 to $5,000 that Upwork and Fiverr publish.</li>
+    <li><b>Card fees.</b> 2.9% plus 30 cents per online order, the standard online rate at Shopify and Stripe. They are shown on their own because they grow with your sales, not with your website.</li>
+    <li><b>Maintenance.</b> A care plan of $25 to $150 a month covers updates, backups and small edits. Builders mostly do not need one, because the company does the updates.</li>
+  </ul>
+  <div class="note"><p><b>Limits.</b> Prices were read from each vendor's page in November and December 2026, before tax, and vendors change them often. The build hours are estimates from building sites, not a survey. Check the live pricing page before you buy. For the full price lists, see <a href="/blog/small-business-website-cost/">how much a small business website costs</a> and <a href="/blog/how-much-does-it-cost-to-keep-a-website-running/">how much it costs to keep a website running</a>.</p></div>
+
+  <h2>FAQ</h2>
+  <section class="faq">
+    <h3>How much does a small business website cost?</h3><p>On a website builder, a simple site with one email address comes to about $230 to $290 in the first year. A freelancer charges roughly $1,000 to $5,000 to build one, and Clutch says most agency projects cost under $10,000. Running costs come on top.</p>
+    <h3>How much does a website cost per year after launch?</h3><p>About $150 to $550 a year for the domain and a builder plan or hosting, plus about $84 per email user. A maintenance plan adds $300 to $1,800 a year if someone else does the updates.</p>
+    <h3>Why is the first year different from later years?</h3><p>Builders often include the domain free for the first year, WordPress hosts sell intro prices that renew at three to five times more, and a build fee or premium theme is paid once.</p>
+    <h3>How are the prices in the calculator sourced?</h3><p>Each price comes from the vendor's own pricing page, checked in November and December 2026: Squarespace, Wix, Shopify, Hostinger, SiteGround, Porkbun, Namecheap, Google Workspace, Calendly, UpdraftPlus and Wordfence. Build fees use hourly rates published by Upwork and Clutch.</p>
+  </section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>Builders: <a href="https://www.squarespace.com/pricing">Squarespace</a>, <a href="https://www.wix.com/plans">Wix</a>, <a href="https://www.shopify.com/pricing">Shopify</a>.</li>
+    <li>Hosting: <a href="https://www.hostinger.com/web-hosting">Hostinger</a>, <a href="https://world.siteground.com/web-hosting.htm">SiteGround</a>, <a href="https://www.bluehost.com/hosting/shared">Bluehost</a>. Domains: <a href="https://porkbun.com/products/domains">Porkbun</a>, <a href="https://www.namecheap.com/support/knowledgebase/article.aspx/10840/2201/com-price-change-november-1-2026/">Namecheap</a>.</li>
+    <li>Email: <a href="https://workspace.google.com/pricing">Google Workspace</a>. Booking: <a href="https://calendly.com/pricing">Calendly</a>. Backups: <a href="https://teamupdraft.com/updraftplus/pricing/">UpdraftPlus</a>. Security: <a href="https://www.wordfence.com/blog/2026/11/wordfence-price-increase-coming-december-3-2026/">Wordfence</a>.</li>
+    <li>Build rates: <a href="https://www.upwork.com/hire/web-developers/cost/">Upwork</a>, <a href="https://www.fiverr.com/resources/guides/business/web-designer-costs">Fiverr</a>, <a href="https://clutch.co/web-designers/pricing">Clutch</a>. Maintenance: <a href="https://www.godaddy.com/resources/skills/website-maintenance-cost">GoDaddy</a>.</li>
+  </ul>
+  <p style="font-size:15px;color:var(--muted)">Nothing you enter leaves your browser. The share link only stores your choices in the address.</p>
+
+  <section class="related"><h2 style="font-size:24px;margin:34px 0 12px">More tools</h2>
+    <a class="r" href="/tools/app-cost-calculator/" style="display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit"><b style="display:block;font-size:17px">App Cost Calculator</b><span style="font-size:14px;color:var(--muted)">Hours, price, timeline and upkeep of a mobile app</span></a>
+  </section>
+</div></main>
+
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="/tools/">Tools</a> · <a href="/blog/">Blog</a> · <a href="/">Main site</a></span>
+</div></footer>
+
+<script>
+(() => {
+  const WAYS = [
+    {id: 'builder', name: 'I build it on a website builder', note: 'Squarespace, Wix, Shopify'},
+    {id: 'wp', name: 'I build it on WordPress', note: 'self-hosted, you do updates'},
+    {id: 'freelancer', name: 'A freelancer builds it', note: 'on WordPress', rate: 32},
+    {id: 'agency', name: 'An agency builds it', note: 'on WordPress', rate: 125},
+  ];
+  const KINDS = [
+    {id: 'brochure', name: 'Brochure site', note: 'pages, contact form, map'},
+    {id: 'booking', name: 'Bookings', note: 'clinic, salon, studio'},
+    {id: 'shop', name: 'Online shop', note: 'sells products'},
+  ];
+  const RATES = [
+    {r: 32, label: 'Upwork freelancer', src: 'middle of $15–$50'},
+    {r: 37, label: 'Builder specialist', src: 'middle of $25–$49, Clutch'},
+    {r: 125, label: 'US agency', src: 'middle of $100–$149, Clutch'},
+  ];
+  const EXTRAS = [
+    {id: 'care', name: 'Maintenance plan', note: '$25–$150 a month, updates and edits'},
+    {id: 'lang', name: 'Two or more languages', note: 'adds build hours'},
+    {id: 'theme', name: 'Premium theme', note: 'about $60 once, WordPress'},
+    {id: 'backup', name: 'Backup plugin', note: 'UpdraftPlus, $70 a year'},
+    {id: 'security', name: 'Paid security plugin', note: 'Wordfence Premium, $199 a year'},
+  ];
+  const BUILDER_PLAN = {brochure: [144, 204, 'Squarespace Basic to Wix Light'], booking: [204, 348, 'Squarespace Core to Wix Core'], shop: [228, 228, 'Shopify Basic']};
+  const HOURS = {base: [20, 40], page: [4, 10], booking: [8, 20], shop: [30, 80], lang: [10, 30]};
+
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+  const range = ([l, h]) => Math.round(l) === Math.round(h) ? money(l) : `${money(l)} – ${money(h)}`;
+  const round = (n, s) => Math.round(n / s) * s;
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
+  const opt = (type, name, o, checked) => `<label class="opt"><input type="${type}" name="${name}" value="${o.id}"${checked ? ' checked' : ''}><span>${o.name}${o.note ? `<small>${o.note}</small>` : ''}</span></label>`;
+
+  $('ways').innerHTML = WAYS.map((w, i) => opt('radio', 'way', w, i === 0)).join('');
+  $('kinds').innerHTML = KINDS.map((k, i) => opt('radio', 'kind', k, i === 0)).join('');
+  $('extras').innerHTML = EXTRAS.map(e => opt('checkbox', 'x', e, false)).join('');
+  $('ratechips').innerHTML = RATES.map(r => `<button type="button" class="chip" data-r="${r.r}">$${r.r} · ${r.label}</button>`).join('');
+
+  const clamp = (v, lo, hi, d) => { v = parseInt(v, 10); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  const q = new URLSearchParams(location.search);
+  if (q.has('w')) {
+    const set = (n, v) => { const el = document.querySelector(`input[name=${n}][value="${v}"]`); if (el) el.checked = true; };
+    set('way', q.get('w')); set('kind', q.get('k'));
+    const on = (q.get('x') || '').split(',');
+    document.querySelectorAll('input[name=x]').forEach(c => c.checked = on.includes(c.value));
+    $('pages').value = $('pagesN').value = clamp(q.get('p'), 1, 200, 5);
+    $('email').value = $('emailN').value = clamp(q.get('e'), 0, 200, 1);
+    $('rate').value = clamp(q.get('r'), 5, 500, 32);
+    $('sales').value = clamp(q.get('s'), 0, 10000000, 2000);
+    $('order').value = clamp(q.get('o'), 1, 100000, 50);
+  }
+
+  function state() {
+    const v = n => document.querySelector(`input[name=${n}]:checked`).value;
+    return {
+      way: v('way'), kind: v('kind'),
+      pages: Math.max(1, parseInt($('pagesN').value, 10) || 1),
+      email: Math.max(0, parseInt($('emailN').value, 10) || 0),
+      rate: Math.max(1, parseFloat($('rate').value) || 32),
+      sales: Math.max(0, parseFloat($('sales').value) || 0),
+      order: Math.max(1, parseFloat($('order').value) || 50),
+      x: new Set([...document.querySelectorAll('input[name=x]:checked')].map(c => c.value)),
+    };
+  }
+
+  // Returns the lines as {name, y1: [low, high], y2: [low, high]}.
+  function lines(s) {
+    const L = [], paid = s.way === 'freelancer' || s.way === 'agency';
+    if (paid) {
+      let h = add(HOURS.base, HOURS.page.map(p => p * s.pages));
+      if (s.kind === 'booking') h = add(h, HOURS.booking);
+      if (s.kind === 'shop') h = add(h, HOURS.shop);
+      if (s.x.has('lang')) h = add(h, HOURS.lang);
+      L.push({name: `Build: ${h[0]}–${h[1]} hours at $${s.rate}`, y1: h.map(x => round(x * s.rate, 50)), y2: [0, 0]});
+    }
+    if (s.way === 'builder') {
+      const p = BUILDER_PLAN[s.kind];
+      L.push({name: `Builder plan, billed yearly (${p[2]})`, y1: [p[0], p[1]], y2: [p[0], p[1]]});
+      L.push({name: 'Domain (free first year with a yearly plan)', y1: [0, 0], y2: [10.5, 23]});
+    } else {
+      L.push({name: s.way === 'wp' ? 'WordPress hosting (intro price, then renewal)' : 'WordPress hosting (renewal price)', y1: s.way === 'wp' ? [24, 48] : [120, 216], y2: [120, 216]});
+      L.push({name: 'Domain', y1: [10.5, 23], y2: [10.5, 23]});
+      if (s.kind === 'shop') L.push({name: 'WooCommerce shop plugin (free core)', y1: [0, 0], y2: [0, 0]});
+      if (s.x.has('theme')) L.push({name: 'Premium theme', y1: [60, 60], y2: [0, 0]});
+      if (s.x.has('backup')) L.push({name: 'Backup plugin (UpdraftPlus Premium)', y1: [70, 70], y2: [70, 70]});
+      if (s.x.has('security')) L.push({name: 'Security plugin (Wordfence Premium)', y1: [199, 199], y2: [199, 199]});
+    }
+    if (s.email) L.push({name: `Business email, ${s.email} ${s.email === 1 ? 'person' : 'people'}`, y1: [84 * s.email, 84 * s.email], y2: [84 * s.email, 84 * s.email]});
+    if (s.kind === 'booking') L.push({name: 'Booking tool (Calendly free to Standard)', y1: [0, 120], y2: [0, 120]});
+    if (s.x.has('care')) L.push({name: 'Maintenance plan ($25–$150 a month)', y1: [300, 1800], y2: [300, 1800]});
+    return L;
+  }
+  const total = L => L.reduce((a, l) => ({y1: add(a.y1, l.y1), y2: add(a.y2, l.y2)}), {y1: [0, 0], y2: [0, 0]});
+
+  function calc() {
+    const s = state(), paid = s.way === 'freelancer' || s.way === 'agency';
+    $('rateBox').classList.toggle('hide', !paid);
+    $('pagesBox').classList.toggle('hide', !paid);
+    $('salesBox').classList.toggle('hide', s.kind !== 'shop');
+
+    const L = lines(s), t = total(L);
+    const fees = s.kind === 'shop' ? 12 * (0.029 * s.sales + 0.30 * s.sales / s.order) : 0;
+    $('y1').textContent = range(t.y1);
+    $('y1note').textContent = paid ? 'Build fee plus running costs, before card fees' : 'Running costs only: your own time is not counted';
+    $('y2').textContent = range(t.y2);
+    $('mo').textContent = range(t.y2.map(x => x / 12));
+    $('fees').textContent = s.kind === 'shop' ? money(fees) : 'None';
+    $('tip').textContent =
+      s.way === 'builder' && s.x.has('care') ? 'Builders do updates and backups for you, so a maintenance plan is rarely needed here.'
+      : s.way === 'wp' && !s.x.has('care') ? 'You do the updates yourself. Skipped updates leave known security holes open, so set a monthly reminder.'
+      : paid && !s.x.has('care') ? 'Ask who will do the updates after launch. If nobody, add a maintenance plan or choose a builder.'
+      : s.way === 'agency' ? 'Clutch says most agency website projects cost under $10,000.'
+      : 'Budget for the renewal price, not the intro price.';
+
+    $('breakdown').querySelector('tbody').innerHTML =
+      L.map(l => `<tr><td>${l.name}</td><td>${range(l.y1)}</td><td>${range(l.y2)}</td></tr>`).join('') +
+      (s.kind === 'shop' ? `<tr><td>Card fees (2.9% + 30¢ per order), not in the totals</td><td>${money(fees)}</td><td>${money(fees)}</td></tr>` : '') +
+      `<tr><th>Total</th><th>${range(t.y1)}</th><th>${range(t.y2)}</th></tr>`;
+
+    $('waysTable').querySelector('tbody').innerHTML = WAYS.map(w => {
+      const tt = total(lines({...s, way: w.id, rate: w.rate || s.rate}));
+      return `<tr${w.id === s.way ? ' style="font-weight:700"' : ''}><td>${w.name}${w.rate ? ` ($${w.rate}/h)` : ''}</td><td>${range(tt.y1)}</td><td>${range(tt.y2)}</td></tr>`;
+    }).join('');
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.r === s.rate)));
+
+    const p = new URLSearchParams({w: s.way, k: s.kind, p: s.pages, e: s.email, r: s.rate, x: [...s.x].join(',')});
+    if (s.kind === 'shop') { p.set('s', s.sales); p.set('o', s.order); }
+    history.replaceState(null, '', '?' + p.toString());
+  }
+
+  // Picking a paid builder sets that builder's usual rate.
+  $('ways').addEventListener('change', e => { const w = WAYS.find(w => w.id === e.target.value); if (w && w.rate) $('rate').value = w.rate; });
+  const pair = (a, b) => { $(a).addEventListener('input', () => { $(b).value = $(a).value; calc(); }); $(b).addEventListener('input', () => { $(a).value = $(b).value; calc(); }); };
+  pair('pages', 'pagesN'); pair('email', 'emailN');
+  $('calc').addEventListener('change', calc);
+  ['rate', 'sales', 'order'].forEach(id => $(id).addEventListener('input', calc));
+  $('ratechips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { $('rate').value = c.dataset.r; calc(); } });
+  $('share').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href); $('share').textContent = 'Link copied'; }
+    catch { $('share').textContent = 'Copy the address bar to share'; }
+    setTimeout(() => $('share').textContent = 'Copy link to this estimate', 2000);
+  });
+  calc();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
