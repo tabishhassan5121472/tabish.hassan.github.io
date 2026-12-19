@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD5 vs SHA256 speed: SHA256 was 3.6x faster</title>
+<meta name="description" content="I hashed 256 MB with MD5 and SHA256 in Node, Python and the command line. SHA256 ran at 2,829 MB/s, 3.6x faster than MD5 at 792 MB/s.">
+<link rel="canonical" href="https://tabishapps.com/blog/md5-vs-sha256-test/">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:title" content="MD5 vs SHA256 speed tested: SHA256 was 3.6x faster than MD5">
+<meta property="og:description" content="MD5 vs SHA256 speed on an Apple M3 Pro: SHA256 3.6x faster in Node, 3.7x in Python, 3.0x with openssl. MD5 was the slowest of six hashes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tabishapps.com/blog/md5-vs-sha256-test/">
+<meta property="og:image" content="https://tabishapps.com/blog/md5-vs-sha256-test/result-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tabishapps.com/blog/md5-vs-sha256-test/result-card.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/th.css">
+<link rel="stylesheet" href="../blog.css">
+<style>.article figure img{height:auto}.article figcaption{font-size:14px;color:var(--muted,#666);margin-top:8px}.summary{border-left:4px solid var(--line);padding:4px 0 4px 16px;margin:22px 0}.summary li{margin:4px 0}.article pre{overflow-x:auto}</style>
+<!--seo:head-->
+<link rel="alternate" type="application/rss+xml" title="Tabish Hassan's blog" href="/blog/feed.xml">
+<style>.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted);text-decoration:none}.author-box{display:flex;gap:16px;align-items:flex-start;margin:50px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.author-box .av{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bone);font:700 18px var(--display)}.author-box p{margin:0 0 6px;font-size:16px}.related{margin:34px 0 0}.related h2{font-size:24px;margin:0 0 12px}.related a.r{display:block;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.related a.r b{display:block;font-size:17px}.related a.r span{font-size:14px;color:var(--muted)}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://tabishapps.com/blog/md5-vs-sha256-test/#article", "headline": "MD5 vs SHA256 speed tested: SHA256 was 3.6x faster than MD5", "description": "I hashed 256 MB with MD5 and SHA256 in Node, Python and the command line. SHA256 ran at 2,829 MB/s, 3.6x faster than MD5 at 792 MB/s.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@id": "https://tabishapps.com/#me"}, "publisher": {"@id": "https://tabishapps.com/#me"}, "mainEntityOfPage": "https://tabishapps.com/blog/md5-vs-sha256-test/", "inLanguage": "en", "articleSection": "Web performance", "image": "https://tabishapps.com/blog/md5-vs-sha256-test/result-card.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tabishapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://tabishapps.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "MD5 vs SHA256 speed tested: SHA256 was 3.6x faster than MD5", "item": "https://tabishapps.com/blog/md5-vs-sha256-test/"}]}, {"@type": "Person", "@id": "https://tabishapps.com/#me", "name": "Tabish Hassan", "url": "https://tabishapps.com/about/", "jobTitle": "Software developer", "sameAs": ["https://github.com/tabishhassan5121472", "https://x.com/TabishHassanDev", "https://dev.to/tabishhassan5121472", "https://tabishhassan.hashnode.dev", "https://apps.apple.com/us/developer/tabish-hassan/id1885918100"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is MD5 faster than SHA256?", "acceptedAnswer": {"@type": "Answer", "text": "Not on my Apple M3 Pro. SHA-256 hashed 256 MB at 2,829 MB/s in Node against 792 MB/s for MD5, which is 3.6 times faster. MD5 can still win on older chips without SHA hardware instructions."}}, {"@type": "Question", "name": "Why is SHA256 faster than MD5 on some computers?", "acceptedAnswer": {"@type": "Answer", "text": "Modern CPUs have built-in instructions for SHA-256 that libraries like OpenSSL use. MD5 has no such instructions, and its steps cannot run in parallel."}}, {"@type": "Question", "name": "What is the difference between MD5 and SHA256 length?", "acceptedAnswer": {"@type": "Answer", "text": "MD5 gives a 128-bit hash, 32 hex characters. SHA-256 gives a 256-bit hash, 64 hex characters."}}, {"@type": "Question", "name": "Are MD5 collisions a real problem?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Practical collision attacks exist for MD5 (see RFC 6151), so two different files can be built with the same MD5 hash. No practical collision for SHA-256 is known."}}, {"@type": "Question", "name": "Can I use MD5 or SHA256 for passwords?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both are too fast: in my test one core guessed about 2 million passwords a second, against 18 for PBKDF2 with 600,000 rounds. Use Argon2id, scrypt, bcrypt or PBKDF2."}}]}]}
+</script>
+<!--/seo:head-->
+</head>
+<body>
+<header class="nav"><div class="bar">
+  <a class="logo" href="../../" aria-label="Tabish Hassan, home"><span class="mark">TH</span>Tabish Hassan</a>
+  <ul><li><a href="../">Blog</a></li><li><a href="../../">Home</a></li></ul>
+</div></header>
+
+
+<main class="article"><div class="wrap">
+  <!--seo:crumb--><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blog/">Blog</a><span>›</span><span>Web performance</span></nav><!--/seo:crumb-->
+  <div class="meta mono"><span>Test</span><span>19 December 2026</span><span>7 min read</span></div>
+  <h1>MD5 vs SHA256 speed tested: SHA256 was 3.6x faster than MD5</h1>
+  <ul class="summary">
+    <li><b>The test:</b> I hashed 256 MB with MD5, SHA-1, SHA-256, SHA-512, SHA-3 and BLAKE2b in Node.js and in Python, and a 1 GB file with the Mac command-line tools. Each test ran five times on an Apple M3 Pro.</li>
+    <li><b>The result:</b> SHA-256 was faster than MD5 everywhere: 2,829 MB/s against 792 MB/s in Node (3.6 times), 3.7 times in Python and 3.0 times with openssl. MD5 was the slowest of the six.</li>
+    <li><b>The advice:</b> "MD5 is faster" is only true on chips without SHA hardware support. Use SHA-256 for checksums and never use MD5 where an attacker could matter. For passwords use neither: fast hashes are the problem.</li>
+  </ul>
+
+  <figure>
+    <img src="result-card.jpg" alt="Result card: hashing speed in MB per second in Node 26 on an Apple M3 Pro. SHA-256 2,829, SHA-1 2,763, SHA-512 1,639, BLAKE2b 1,475, SHA3-256 1,059, MD5 792. SHA-256 is 3.6 times faster than MD5. Python 3.7 times, openssl tool 3.0 times, 64-byte inputs 1.2 times." width="1200" height="675">
+    <figcaption>Hashing 256 MB: speed in MB per second (median of 5 runs, higher is better).</figcaption>
+  </figure>
+
+  <p class="lede">Most "MD5 vs SHA256" guides say MD5 is faster and SHA-256 is safer. The second half is true. I wanted to check the first half on a modern machine.</p>
+
+  <p>MD5 is defined in <a href="https://www.rfc-editor.org/rfc/rfc1321">RFC 1321</a> and SHA-256 in <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">NIST FIPS 180-4</a>. Both turn any input into a fixed fingerprint: 128 bits (32 hex characters) for MD5, 256 bits (64 hex characters) for SHA-256.</p>
+
+  <h2>How did I compare MD5 vs SHA256 speed?</h2>
+  <ul>
+    <li><b>Three tools.</b> Node.js 26 (OpenSSL 3.5), Python 3.9 (hashlib on LibreSSL) and the tools that ship with macOS: <code>md5</code>, <code>shasum</code>, <code>sha256sum</code>, <code>openssl dgst</code> and <code>cksum</code>.</li>
+    <li><b>Bulk speed.</b> Node and Python hashed 256 MB of random data in 1 MB pieces. The command-line tools hashed one 1 GB random file already in the disk cache, so disk speed was not part of it.</li>
+    <li><b>Small inputs.</b> Node hashed 64 bytes, 1 KB and 64 KB many times, to count hashes per second, as a web server would when it hashes many small things.</li>
+    <li><b>Rules set before running:</b> five runs per test and the median is reported, and the same random data for every algorithm. A browser was open on the Mac during the runs.</li>
+    <li><b>Machine:</b> Apple M3 Pro, macOS 27. This matters a lot, see the limits below.</li>
+  </ul>
+
+  <h2>Is SHA-256 really faster than MD5?</h2>
+  <p>On this Mac, yes, in every tool. Bulk speed in MB per second:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Algorithm</th><th>Node 26</th><th>Python 3.9</th></tr></thead>
+    <tbody>
+      <tr><td>MD5</td><td>792</td><td>796</td></tr>
+      <tr><td>SHA-1</td><td>2,763</td><td>988</td></tr>
+      <tr><td>SHA-256</td><td>2,829</td><td>2,968</td></tr>
+      <tr><td>SHA-512</td><td>1,639</td><td>763</td></tr>
+      <tr><td>SHA3-256</td><td>1,059</td><td>886</td></tr>
+      <tr><td>BLAKE2b</td><td>1,475</td><td>1,398</td></tr>
+    </tbody>
+  </table></div>
+  <p>SHA-256 was 3.6 times faster than MD5 in Node and 3.7 times in Python. In practice, a 1 GB file took 1.3 seconds to hash with MD5 in Node and 0.36 seconds with SHA-256.</p>
+  <p>The same showed in the command line, on a 1 GB file:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Command</th><th>Time for 1 GB</th><th>Speed</th></tr></thead>
+    <tbody>
+      <tr><td><code>openssl dgst -sha256</code></td><td>0.48 s</td><td>2,128 MB/s</td></tr>
+      <tr><td><code>sha256sum</code></td><td>0.55 s</td><td>1,855 MB/s</td></tr>
+      <tr><td><code>openssl dgst -md5</code></td><td>1.45 s</td><td>704 MB/s</td></tr>
+      <tr><td><code>md5 -q</code></td><td>1.50 s</td><td>684 MB/s</td></tr>
+      <tr><td><code>shasum -a 256</code> (a Perl script)</td><td>2.33 s</td><td>438 MB/s</td></tr>
+      <tr><td><code>cksum</code> (CRC)</td><td>2.44 s</td><td>420 MB/s</td></tr>
+    </tbody>
+  </table></div>
+  <p>Notice the last two rows. The tool matters as much as the algorithm: the Perl-based <code>shasum</code> was slower than <code>md5</code>, and even <code>cksum</code>, a simple checksum, was slower than SHA-256 done by OpenSSL.</p>
+
+  <h2>Why is SHA-256 faster on this Mac?</h2>
+  <p>Apple silicon chips have special instructions for SHA-1 and SHA-256, and OpenSSL uses them. MD5 has no such instructions, and its steps depend on each other, so a chip cannot do them in parallel. The result is that the "newer and safer" hash won. SHA-1 shows the same effect in Node (2,763 MB/s) but not in Python (988 MB/s), which means the library build matters too.</p>
+
+  <h2>When is MD5 still the faster choice?</h2>
+  <p>With very small inputs the gap almost closes. Hashes per second in Node:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Input size</th><th>MD5</th><th>SHA-256</th><th>SHA-256 faster by</th></tr></thead>
+    <tbody>
+      <tr><td>64 bytes</td><td>1.78 million/s</td><td>2.07 million/s</td><td>1.2x</td></tr>
+      <tr><td>1 KB</td><td>609,000/s</td><td>1,301,000/s</td><td>2.1x</td></tr>
+      <tr><td>64 KB</td><td>13,300/s</td><td>46,300/s</td><td>3.5x</td></tr>
+    </tbody>
+  </table></div>
+  <p>For 64-byte inputs, most of the time goes on creating the hash object, not on the hashing, so the algorithm hardly matters. MD5 was never faster in any of my tests. The claim "MD5 is 2 to 3 times faster" comes from chips without SHA instructions, which I could not test.</p>
+
+  <h2>Is MD5 safe to use?</h2>
+  <p>Speed is not the real difference. Collision resistance is. <a href="https://www.rfc-editor.org/rfc/rfc6151">RFC 6151</a> explains that practical collision attacks on MD5 exist, so MD5 must not be used where an attacker could craft two different files with the same hash, such as digital signatures and certificates. SHA-1 fell too: the <a href="https://shattered.io/">SHAttered attack</a> produced a real collision in 2017, and <a href="https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm">NIST plans to retire SHA-1 by 2030</a>. No practical collision for SHA-256 is known.</p>
+  <p>MD5 is still fine to find accidental corruption or to make a cache key from data you control. But since SHA-256 was just as fast in my test, there is little reason to choose it.</p>
+
+  <h2>What about MD5 vs SHA256 for passwords?</h2>
+  <p>Neither. Speed is a weakness for passwords, because an attacker can try guesses just as fast. On one core of my Mac, Node did these password guesses per second:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Method</th><th>Guesses per second (one core)</th></tr></thead>
+    <tbody>
+      <tr><td>SHA-256, once</td><td>2,112,000</td></tr>
+      <tr><td>MD5, once</td><td>1,864,000</td></tr>
+      <tr><td>scrypt (N=16384)</td><td>49</td></tr>
+      <tr><td>PBKDF2-SHA256, 600,000 rounds</td><td>18</td></tr>
+    </tbody>
+  </table></div>
+  <p>A plain MD5 or SHA-256 password hash can be guessed about 100,000 times faster than PBKDF2 with 600,000 rounds, the number the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP password storage cheat sheet</a> recommends for PBKDF2-SHA256. Real attackers use graphics cards, which are much faster still. Our <a href="/blog/argon2-vs-bcrypt-test/">Argon2 vs bcrypt test</a> compares the proper tools.</p>
+
+  <h2>What does this test not show?</h2>
+  <ul>
+    <li><b>One chip.</b> An Apple M3 Pro has SHA hardware instructions. Older Intel and AMD chips may not, and on those MD5 can win. I did not test them, and the ratio will differ on every CPU.</li>
+    <li><b>Old libraries.</b> Python used LibreSSL 2.8.3 (the macOS build), so the SHA-1 and SHA-512 numbers differ from Node. Compare algorithms inside one tool, not across tools.</li>
+    <li><b>Data in memory.</b> Real files also wait for the disk, which is often slower than any hash here. On a normal SSD or a network drive, hash speed may not matter at all.</li>
+    <li><b>Single thread.</b> I used one core. Some hashes (such as BLAKE3, not tested) can use many cores.</li>
+    <li><b>An AI helped build the test.</b> I wrote the plan and the scripts with an AI assistant's help and ran every measurement myself. The scripts are the ones I ran, with no changes after the results.</li>
+  </ul>
+
+  <h2>Which hash should you use?</h2>
+  <ul>
+    <li><b>Checksums and file integrity:</b> SHA-256. It was faster than MD5 here and is safe against crafted collisions.</li>
+    <li><b>Cache keys and deduplication of your own data:</b> SHA-256 or BLAKE2b. MD5 gives no speed gain on modern chips.</li>
+    <li><b>Signatures and certificates:</b> SHA-256 or stronger. Never MD5 or SHA-1.</li>
+    <li><b>Passwords:</b> Argon2id, scrypt, bcrypt or PBKDF2. Never a plain hash.</li>
+    <li><b>Unsure about your chip?</b> Run <code>openssl speed md5 sha256</code> and see for yourself in 30 seconds.</li>
+  </ul>
+  <p>If you are also tuning other parts of your system, see how <a href="/blog/uuid-v4-vs-v7-test/">UUID v4 vs v7</a> affects database speed.</p>
+
+  <h2>FAQ</h2><section class="faq"><h3>Is MD5 faster than SHA256?</h3><p>Not on my Apple M3 Pro. SHA-256 hashed 256 MB at 2,829 MB/s in Node against 792 MB/s for MD5, which is 3.6 times faster. MD5 can still win on older chips without SHA hardware instructions.</p><h3>Why is SHA256 faster than MD5 on some computers?</h3><p>Modern CPUs have built-in instructions for SHA-256 that libraries like OpenSSL use. MD5 has no such instructions, and its steps cannot run in parallel.</p><h3>What is the difference between MD5 and SHA256 length?</h3><p>MD5 gives a 128-bit hash, 32 hex characters. SHA-256 gives a 256-bit hash, 64 hex characters.</p><h3>Are MD5 collisions a real problem?</h3><p>Yes. Practical collision attacks exist for MD5 (see RFC 6151), so two different files can be built with the same MD5 hash. No practical collision for SHA-256 is known.</p><h3>Can I use MD5 or SHA256 for passwords?</h3><p>No. Both are too fast: in my test one core guessed about 2 million passwords a second, against 18 for PBKDF2 with 600,000 rounds. Use Argon2id, scrypt, bcrypt or PBKDF2.</p></section>
+
+  <h2>Sources</h2>
+  <ul>
+    <li>IETF: <a href="https://www.rfc-editor.org/rfc/rfc1321">RFC 1321, The MD5 Message-Digest Algorithm</a>.</li>
+    <li>IETF: <a href="https://www.rfc-editor.org/rfc/rfc6151">RFC 6151, Updated Security Considerations for MD5</a>.</li>
+    <li>NIST: <a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4, Secure Hash Standard</a>.</li>
+    <li>NIST: <a href="https://www.nist.gov/news-events/news/2022/12/nist-retires-sha-1-cryptographic-algorithm">NIST Retires SHA-1</a>, and the <a href="https://shattered.io/">SHAttered collision</a>.</li>
+    <li>OWASP: <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a>.</li>
+    <li>Node.js: <a href="https://nodejs.org/api/crypto.html">crypto module documentation</a>.</li>
+  </ul>
+  <!--seo:foot--><div class="author-box"><div class="av">TH</div><div><p><b>Written by <a href="/about/">Tabish Hassan</a></b>, a software developer in Pakistan. 4+ years of production React and TypeScript, 75 iOS apps on the App Store. The tests on this blog run on my own Mac, with the method and limits shown.</p><p>Found a mistake or got different numbers? Email <a href="mailto:hello@tabishapps.com">hello@tabishapps.com</a>. Published 2026-12-19.</p></div></div><section class="related"><h2>Read next</h2><a class="r" href="/blog/websocket-vs-polling-test/"><b>WebSocket vs polling tested: polling every 250 ms used 17x more data</b><span>Test · Web performance</span></a><a class="r" href="/blog/png-vs-jpg-vs-webp-vs-avif-test/"><b>PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG</b><span>Test · Web performance</span></a><a class="r" href="/blog/json-vs-csv-test/"><b>JSON vs CSV tested: CSV is 46% smaller, but only 17% after gzip</b><span>Test · Web performance</span></a></section><!--/seo:foot-->
+</div></main>
+<footer class="b-foot"><div class="wrap">
+  <span>© 2026 Tabish Hassan · tabishapps.com</span>
+  <span><a href="../">Blog</a> · <a href="../../">Main site</a></span>
+</div></footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "baa3382c2e8f47f09e2a5a5f8474ebf0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
